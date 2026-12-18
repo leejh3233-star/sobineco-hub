@@ -506,7 +506,7 @@ html[data-theme="dark"] .app-status.beta { color: #f0c17a; background: #33270f; 
   grid-template-columns: minmax(0, var(--measure)) minmax(220px, 260px);
   gap: 56px;
   justify-content: space-between;
-  align-items: start;
+  align-items: stretch;
 }
 @media (max-width: 960px) {
   .article-layout { grid-template-columns: minmax(0, 1fr); gap: 36px; }
