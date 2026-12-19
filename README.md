@@ -17,7 +17,7 @@ apps/index.html           운영 앱·도구 쇼케이스
 guides/index.html         가이드 목록
 guides/<slug>/index.html  가이드 6편 (실명 바이라인 · Person JSON-LD)
 contact/index.html        문의
-privacy/index.html        개인정보처리방침 (AdSense·쿠키 안내 포함)
+privacy/index.html        개인정보처리방침 (AdSense·쿠키·GA4 안내 포함)
 editorial/index.html      편집 원칙 (검증·AI 활용·정정·광고 원칙)
 terms/index.html          이용약관
 404.html                  없는 페이지 안내 (noindex)
@@ -44,6 +44,13 @@ tools/switch_domain.py    도메인 전환 시 주소 일괄 치환 (최초 1회
 - AdSense 사이트 추가 후, 모든 HTML의 `<head>` 안에 있는 `<!-- Google AdSense: 승인 후 이 위치에 ... -->` 주석 아래에 AdSense가 준 스크립트를 붙여 넣습니다.
   예: `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4187676854216792" crossorigin="anonymous"></script>`
 - 광고 단위는 AdSense 승인 후 가이드 본문에만 배치합니다(홈·앱·문의·개인정보·편집 원칙·이용약관 페이지에는 광고 단위 없음).
+
+## Google Analytics 4 연동
+
+- 2026-12-19 Google Analytics 4 계정 `소B네 컴퍼니` / 속성 `sobine.co.kr` 생성, 웹 데이터 스트림 `소B네 컴퍼니 웹`(`https://sobine.co.kr`, 스트림 ID `16583971039`) 연결.
+- 측정 ID: `G-G6K3BQ46N5` — 모든 HTML(16개) `<head>` 안의 `<!-- Google tag (gtag.js) -->` 스니펫에 적용. 각 페이지에 한 번만 넣습니다.
+- GA4 관리 → 제품 링크 → Search Console 링크: `sobine.co.kr`(도메인 속성) ↔ `소B네 컴퍼니 웹` 연결됨.
+- 수집·차단 안내는 `privacy/index.html` 제8항에 반영.
 
 ## 콘텐츠 수정
 
