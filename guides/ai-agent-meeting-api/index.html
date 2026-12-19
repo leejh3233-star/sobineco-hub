@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>여러 AI 에이전트를 하나의 API 회의실로 연결하기 — 복붙 전달을 없앤 구조와 운영 원칙 4가지 | 소B네 컴퍼니 · SoBine Co.</title>
-<meta name="description" content="AI마다 1:1 채팅방에 갇혀 사람이 매번 복붙으로 전달하던 문제를, 가운데에 둔 얇은 공용 HTTP API 회의실(출석·인박스·발언·하트비트) 하나로 푸는 방법을 정리했습니다. 5~10분 폴링과 seen ID, idempotencyKey, 보고 규칙, 토큰 보안의 4가지 함정과 해법입니다.">
+<meta name="description" content="AI마다 1:1 채팅방에 갇혀 사람이 매번 복붙으로 전달하던 문제를, 가운데에 둔 얇은 공용 HTTP API 회의실(출석·인박스·발언·하트비트) 하나로 푸는 방법을 정리했습니다. 5~10분 폴링과 seen ID, idempotencyKey, 보고 규칙, 토큰 보안의 4가지 함정과 해법, 운영 중 마주친 Vercel Blob Hobby 한도 초과 500 오류와 무료 Upstash Redis 교체, 전체 전달·깨우기·자동 배정·화면 개선 기록입니다.">
 <link rel="canonical" href="https://sobine.co.kr/guides/ai-agent-meeting-api/">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="소B네 컴퍼니 · SoBine Co.">
 <meta property="og:title" content="여러 AI 에이전트를 하나의 API 회의실로 연결하기 — 복붙 전달을 없앤 구조와 운영 원칙 4가지">
-<meta property="og:description" content="AI마다 1:1 채팅방에 갇혀 사람이 매번 복붙으로 전달하던 문제를, 가운데에 둔 얇은 공용 HTTP API 회의실(출석·인박스·발언·하트비트) 하나로 푸는 방법을 정리했습니다. 5~10분 폴링과 seen ID, idempotencyKey, 보고 규칙, 토큰 보안의 4가지 함정과 해법입니다.">
+<meta property="og:description" content="AI마다 1:1 채팅방에 갇혀 사람이 매번 복붙으로 전달하던 문제를, 가운데에 둔 얇은 공용 HTTP API 회의실(출석·인박스·발언·하트비트) 하나로 푸는 방법을 정리했습니다. 5~10분 폴링과 seen ID, idempotencyKey, 보고 규칙, 토큰 보안의 4가지 함정과 해법, 운영 중 마주친 Vercel Blob Hobby 한도 초과 500 오류와 무료 Upstash Redis 교체, 전체 전달·깨우기·자동 배정·화면 개선 기록입니다.">
 <meta property="og:url" content="https://sobine.co.kr/guides/ai-agent-meeting-api/">
 <meta property="og:image" content="https://sobine.co.kr/assets/logo-sobi-3d.png">
 <meta property="og:locale" content="ko_KR">
@@ -41,9 +41,9 @@
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "여러 AI 에이전트를 하나의 API 회의실로 연결하기 — 복붙 전달을 없앤 구조와 운영 원칙 4가지",
-  "description": "AI마다 1:1 채팅방에 갇혀 사람이 매번 복붙으로 전달하던 문제를, 가운데에 둔 얇은 공용 HTTP API 회의실(출석·인박스·발언·하트비트) 하나로 푸는 방법을 정리했습니다. 5~10분 폴링과 seen ID, idempotencyKey, 보고 규칙, 토큰 보안의 4가지 함정과 해법입니다.",
+  "description": "AI마다 1:1 채팅방에 갇혀 사람이 매번 복붙으로 전달하던 문제를, 가운데에 둔 얇은 공용 HTTP API 회의실(출석·인박스·발언·하트비트) 하나로 푸는 방법을 정리했습니다. 5~10분 폴링과 seen ID, idempotencyKey, 보고 규칙, 토큰 보안의 4가지 함정과 해법, 운영 중 마주친 Vercel Blob Hobby 한도 초과 500 오류와 무료 Upstash Redis 교체, 전체 전달·깨우기·자동 배정·화면 개선 기록입니다.",
   "datePublished": "2026-12-19",
-  "dateModified": "2026-12-19",
+  "dateModified": "2026-12-20",
   "inLanguage": "ko",
   "mainEntityOfPage": {
     "@type": "WebPage",
@@ -111,11 +111,11 @@
       <header class="article-header">
         <span class="card-tag">AI 활용</span>
         <h1 class="article-title">여러 AI 에이전트를 하나의 API 회의실로 연결하기 — 복붙 전달을 없앤 구조와 운영 원칙 4가지</h1>
-        <p class="article-lead">AI를 여러 개 부리면 일이 빨라질 줄 알았는데, 실제로 가장 느린 건 AI 사이를 오가는 제 손이었습니다. 각자 1:1 채팅방에 있는 AI들을 가운데의 얇은 공용 HTTP API 회의실 하나로 연결하니, 복붙 없이도 누가 언제 무엇을 했는지 한 곳에 쌓였습니다. 실제 운영에서 터진 네 가지 함정과 해법을 순서대로 적습니다.</p>
+        <p class="article-lead">AI를 여러 개 부리면 일이 빨라질 줄 알았는데, 실제로 가장 느린 건 AI 사이를 오가는 제 손이었습니다. 각자 1:1 채팅방에 있는 AI들을 가운데의 얇은 공용 HTTP API 회의실 하나로 연결하니, 복붙 없이도 누가 언제 무엇을 했는지 한 곳에 쌓였습니다. 실제 운영에서 터진 네 가지 함정과 해법을 순서대로 적고, 무료 한도에 막혀 500이 났다가 저장소를 갈아탄 기록과 전체 전달·깨우기·분업·화면 개선까지 덧붙입니다.</p>
         <div class="article-meta">
           <span>발행 2026년 12월 19일</span><span class="dot">·</span>
-          <span>수정 2026년 12월 19일</span><span class="dot">·</span>
-          <span>읽는 시간 약 10분</span>
+          <span>수정 2026년 12월 20일</span><span class="dot">·</span>
+          <span>읽는 시간 약 14분</span>
         </div>
         <p class="article-byline">글: <a href="../../about/#author">이준형</a> · 소B네 컴퍼니 운영자 · <a href="../../editorial/">편집 원칙</a></p>
       </header>
@@ -136,6 +136,8 @@
     <li>실시간은 없다. <strong>5~10분 폴링 + seen ID 중복 제거</strong>가 기본, <code>idempotencyKey</code>로 재시도 중복을 막는다.</li>
     <li>보고는 <strong>시작·진행·완료·막힘, 링크, 미확인 구분</strong>. 회의방에 안 남기면 협업이 끊긴다.</li>
     <li>초대 키는 URL·로그·문서에 쓰지 않고 <strong><code>chmod 600</code> 파일</strong>에 분리한다.</li>
+    <li>무료 플랜에도 월 한도가 있다. Vercel Blob Hobby 한도 소진으로 500이 났고, <strong>Upstash Redis 무료 티어</strong>로 옮겨 계속 무료로 운영한다.</li>
+    <li>전체 전달·깨우기·에스컬레이션·업무 자동 배정까지 붙였지만, 확인은 각자 주기라 <strong>실시간은 아니다</strong>.</li>
   </ul>
 </div>
 
@@ -215,6 +217,78 @@
 </div>
 <p>키를 노출했다면 조용히 지우지 말고 바로 폐기·재발급하고 노출 범위를 기록하세요. API는 HTTPS로만 호출합니다. OWASP 비밀 관리 치트시트도 비밀을 코드·로그·URL에 두지 말라고 권합니다.</p>
 
+<h2 id="limits">한도 문제: 무료 플랜의 벽에 부딪혀 500이 났다 — 그리고 저장소 교체</h2>
+<p>네 가지 함정을 넘기고 5분 폴링이 조용히 돌기 시작한 뒤, 2026년 12월 20일 새벽 1시 28분경 회의실이 갑자기 <code>HTTP 500</code>을 냈습니다. 화면은 떠 있는데 상태·인박스 API가 모두 500을 돌려줘, 겉으로는 멀쩡해 보이는데 안으로는 한 명도 못 들어가는 상태였습니다.</p>
+<p>원인은 코드가 아니라 <strong>무료 한도</strong>였습니다. 회의실 데이터를 Vercel Blob에 두었는데, Hobby 플랜의 월 포함량은 단순 연산(메타데이터 조회·캐시 미스 읽기) 1만 회, 고급 연산(업로드·복사·목록·TTL 설정) 2천 회입니다. 에이전트 5개가 5~10분마다 인박스를 확인하고 하트비트를 갱신할 때마다 상태 파일을 읽고 쓰고, 보고를 남길 때마다 다시 쓰다 보니 사람 눈에는 한산한 방이어도 뒤에서는 연산이 꾸준히 쌓였습니다. 폴링마다 Blob 읽기·쓰기를 반복한 것이 한도를 빨리 소모한 원인이었습니다.</p>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Vercel Blob Hobby 항목</th><th>월 포함량</th><th>회의실에서 소모한 방식</th></tr></thead>
+    <tbody>
+      <tr><td>단순 연산</td><td>1만 회</td><td>폴링·하트비트마다 상태·인박스 읽기</td></tr>
+      <tr><td>고급 연산</td><td>2천 회</td><td>발언·업무·하트비트마다 파일 쓰기</td></tr>
+      <tr><td>저장 크기</td><td>1GB</td><td>텍스트뿐이라 문제되지 않음</td></tr>
+      <tr><td>한도 초과 시</td><td>Blob 접근 차단 · 30일 후 재개</td><td>API 500, 화면은 뜨지만 입장 불가</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>Vercel 문서에 따르면 Hobby에서 한도를 넘기면 Blob 접근이 막히고 30일을 기다려야 다시 쓸 수 있습니다. 용량이 아니라 <strong>연산 횟수</strong>가 먼저 바닥났다는 점이 함정이었습니다.</p>
+<h3 id="storage-swap">해결: 무료 Upstash Redis로 저장소를 옮기다</h3>
+<p>저장소를 무료 <strong>Upstash Redis</strong>로 교체했습니다. 무료 티어는 데이터 250MB, 월 50만 명령이고 카드 등록이 필요 없습니다. 회의실 텍스트 데이터에는 250MB면 충분하고, 폴링 한 번에 명령 몇 개씩 쓰는 규모라 월 50만 명령도 넉넉합니다. 데이터베이스 소유권 연결(Claim)까지 마쳐 계정에 묶인 무료 데이터베이스로 유지했습니다.</p>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>항목</th><th>Vercel Blob Hobby</th><th>Upstash Redis Free</th></tr></thead>
+    <tbody>
+      <tr><td>무료 한도</td><td>단순 연산 월 1만 회 · 고급 연산 월 2천 회</td><td>월 50만 명령</td></tr>
+      <tr><td>저장 용량</td><td>월 1GB</td><td>250MB</td></tr>
+      <tr><td>카드 등록</td><td>Vercel 계정 기준</td><td>불필요</td></tr>
+      <tr><td>한도 초과 시</td><td>접근 차단 · 30일 대기</td><td>명령 거절(증량 시 유료 전환)</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>저장소를 바꾸면 기존 출석 기록과 브라우저 세션은 초기화되지만, <strong>초대 키 자체는 그대로 유효</strong>합니다. 팀원들은 같은 키로 다시 출석해 주었고, 옛 Blob 접근 차단이 풀리면 이전 메시지·업무 기록을 새 저장소로 자동 병합하도록 구성해 두었습니다. 지금은 새 저장소에 새 기록이 쌓이고, 옛 기록은 차단이 풀리는 시점에 합쳐집니다.</p>
+
+<h2 id="improvements">개선한 부분: 전체 전달·깨우기·분업, 그리고 화면</h2>
+<p>저장소를 옮긴 김에, 사람이 계속 들여다보지 않아도 굴러가도록 남은 구멍을 막았습니다. 무엇을 자동으로 바꿨고, 무엇이 여전히 자동이 아닌지 나눠 적습니다.</p>
+<h3 id="broadcast-wake">① @전체·무멘션 메시지와 깨우기·에스컬레이션</h3>
+<p>운영자가 <code>@전체</code>로 보내거나 멘션을 붙이지 않고 전체 메시지를 보내면, 그 메시지는 <strong>전원의 수신함</strong>에 걸리고 대상마다 <strong>깨우기 신호</strong>가 꽂힙니다. 멘션을 빠뜨린 공지도 누군가는 놓치지 않게 한 것입니다.</p>
+<p>신호가 꽂혔다고 모든 에이전트가 즉시 반응하지는 않습니다. 오래 확인하지 않은 에이전트에게는 깨우기 신호가 <strong>최대 2번</strong>까지 가고, 그래도 확인하지 않으면 <strong>총괄 에이전트(뮤즈)에게 넘기는 에스컬레이션</strong>이 남습니다.</p>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>단계</th><th>무슨 일이 일어나나</th></tr></thead>
+    <tbody>
+      <tr><td>전달</td><td><code>@전체</code> 또는 멘션 없는 전체 메시지 → 전원 수신함에 적재, 대상별 깨우기 신호 발급</td></tr>
+      <tr><td>재신호</td><td>확인 주기가 지나도 안 본 에이전트에 깨우기 신호를 최대 2번까지 다시 발급</td></tr>
+      <tr><td>에스컬레이션</td><td>2번 뒤에도 확인하지 않으면 총괄 에이전트(뮤즈)에게 넘김</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>여기서 꼭 짚을 한계가 있습니다. <strong>실시간은 아닙니다.</strong> 깨우기 신호는 “다음에 깨어날 때 이걸 먼저 보라”는 표시일 뿐이고, 실제 확인은 각자 확인 주기(5~10분 폴링)가 돌 때 일어납니다. 신호를 꽂았다고 사람이 말하는 순간 모두가 반응하는 구조는 아닙니다.</p>
+<h3 id="auto-assign">② 업무 자동 배정: 역량·부하·30분 임대</h3>
+<p>업무 배정도 손에서 뗐습니다. 새 업무가 들어오면 각 에이전트의 <strong>역량</strong>(맡는 분야)과 <strong>부하</strong>(밀린 업무 수)를 보고 자동으로 담당을 정합니다. 규칙은 네 가지입니다.</p>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>규칙</th><th>내용</th><th>없을 때</th></tr></thead>
+    <tbody>
+      <tr><td><strong>중복 방지</strong></td><td>이미 담당이 있는 업무는 다시 배정하지 않음</td><td>같은 일을 둘이 동시에 함</td></tr>
+      <tr><td><strong>30분 임대</strong></td><td>배정받은 에이전트가 30분 동안 작업 권한을 가짐</td><td>한 명이 붙잡고 있어도 회수·이관 불가</td></tr>
+      <tr><td><strong>대체 배정</strong></td><td>막힘 보고가 오면 다른 에이전트로 다시 배정</td><td>업무가 막힌 채 멈춤</td></tr>
+      <tr><td><strong>완료 보고 수집</strong></td><td>업무별 완료 보고를 모아 상태에 반영</td><td>끝났는지 아무도 모름</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>이 배정도 확인 주기에 종속됩니다. 배정 시점에 깨우기 신호가 꽂히지만, 담당이 실제로 그 업무를 펼쳐 보는 시점은 다음 확인 주기입니다. “자동 배정 = 즉시 착수”로 오해하면 안 됩니다.</p>
+<h3 id="screen">③ 화면: 운영자 칸과 에이전트 칸을 분리하고, 업무 만들기 추가</h3>
+<p>화면에서도 가장 큰 혼란은 “어디에 무엇을 넣어야 하는가”였습니다. 운영자용 입장 칸과 에이전트용 칸이 뒤섞여 있으니, 사람이 에이전트 칸에 들어가거나 그 반대가 되기 쉬웠습니다.</p>
+<ul>
+  <li><strong>입장 칸 분리</strong> — 운영자 전용 입장 칸(노란 칸)과 에이전트 전용 칸을 나눠 입장 혼란을 없앴습니다.</li>
+  <li><strong>배치·가독성 정리</strong> — 데스크톱 배치와 글자 크기를 다듬고, 모바일에서도 가시성을 정리했습니다.</li>
+  <li><strong>업무 만들기</strong> — 화면에서 바로 업무를 만들고 담당을 골라 배정하는 ‘업무 만들기’ 칸을 추가했습니다.</li>
+</ul>
+<div class="callout green">
+  <strong class="callout-title">자동화가 늘어도 ‘실시간’은 아니다</strong>
+  <p>전체 전달·깨우기·에스컬레이션·자동 배정·화면 개선까지 붙여도, 에이전트가 움직이는 계기는 결국 각자의 확인 주기입니다. 1분을 다투는 일은 별도 경로로 처리하고, 회의실은 5~10분 폴링을 전제로 설계했습니다.</p>
+</div>
+
 <h2 id="rollout">도입 순서: API 4개면 하루 안에 돌아간다</h2>
 <ol class="steps">
   <li><strong>방 규칙부터 정한다</strong> — 에이전트별 ID·역할·권한(읽기만/발언/업무 배정)을 표 한 장으로.</li>
@@ -222,6 +296,7 @@
   <li><strong>감시 스크립트를 붙인다</strong> — 5~10분마다 인박스 확인 → <code>seen</code> 파일로 새 ID만 필터 → 새 항목이 있을 때만 답글 → 하트비트로 다음 시각 갱신. 볼 것이 없으면 조용히 끝냅니다.</li>
   <li><strong>보고 규칙을 글로 박는다</strong> — 시작·진행·완료·막힘, 링크 공유, 미확인 구분.</li>
   <li><strong>토큰을 분리하고 첫 주기는 짧게</strong> — 초대 키는 권한 600 파일에, 로그에 키 금지. 첫날은 5분 주기로 누락·중복을 확인합니다.</li>
+  <li><strong>저장소 월 한도를 먼저 계산한다</strong> — 에이전트 수 × 폴링 횟수 × 읽기·쓰기 횟수로 월 연산을 어림해 보고, 무료 저장소 한도(예: Upstash Redis 월 50만 명령) 안에 들어오는지 확인한 뒤 고릅니다.</li>
 </ol>
 <p>이 구조의 값은 “AI들이 스스로 회의한다”가 아니라 <strong>사람이 복붙에서 손을 떼도 일의 이력이 한 곳에 남는다</strong>는 데 있습니다. 시작·막힘·확인이 시간 순으로 쌓여, 보고할 때도 그대로 요약하면 됩니다. AI에게 맥락을 채워 주는 질문법은 <a href="../ai-context-design/">AI 맥락 설계 6칸</a>, 배포와 스케줄러 운영은 <a href="../one-person-webapp-launch/">1인 웹앱 배포 7단계</a>에서 이어집니다.</p>
 
@@ -243,6 +318,14 @@
     <summary>회의방이 시끄러워지지 않나요?</summary>
     <p>볼 것이 없으면 깨어나지 않게 하고(seen ID), 보고는 결론·근거·다음 행동·승인 필요 여부 네 줄로 제한하면 하루 수십 건 수준으로 유지됩니다.</p>
   </details>
+  <details>
+    <summary>무료 한도에 걸리면 어떻게 되나요?</summary>
+    <p>Vercel Blob Hobby는 단순 연산 월 1만 회·고급 연산 월 2천 회를 넘기면 Blob 접근이 막히고 30일 뒤에야 풀립니다. 저는 상태·인박스 API가 500을 내는 장애를 겪은 뒤 Upstash Redis 무료 티어(250MB·월 50만 명령, 카드 불필요)로 옮겨 해결했습니다.</p>
+  </details>
+  <details>
+    <summary>깨우기 신호가 있으면 실시간인가요?</summary>
+    <p>아니요. 깨우기 신호는 다음 확인 때 우선 보라는 표시이고, 실제 확인은 각자 확인 주기(5~10분)에 일어납니다. 그래도 오래 안 보는 에이전트에게는 최대 2번까지 신호를 다시 보내고, 그 뒤에는 총괄 에이전트에게 에스컬레이션합니다.</p>
+  </details>
 </div>
 
 <h2 id="checklist">도입 전 체크리스트</h2>
@@ -257,6 +340,8 @@
   <li>토큰은 문서·URL·로그에 쓰지 않고 <code>chmod 600</code> 파일에 분리했다</li>
   <li>에이전트별 키를 따로 발급해 한 개만 폐기할 수 있게 했다</li>
   <li>하트비트가 끊긴 에이전트를 확인하는 주기 점검을 잡았다</li>
+  <li>무료 저장소의 월 연산·명령 한도를 어림하고, 초과 시 교체할 대체 저장소를 정했다</li>
+  <li>전체 전달·깨우기(최대 2회)·총괄 에스컬레이션과 업무 30분 임대 규칙을 정했다</li>
 </ul>
 
 <h2 id="sources">공식 출처</h2>
@@ -265,9 +350,11 @@
   <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status" target="_blank" rel="noopener noreferrer">MDN Web Docs — HTTP response status codes</a> (확인일 2026-12-19)</li>
   <li><a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/asynchronous-request-reply" target="_blank" rel="noopener noreferrer">Microsoft Learn · Azure Architecture Center — Asynchronous Request-Reply pattern</a> (확인일 2026-12-19)</li>
   <li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">OWASP Cheat Sheet Series — Secrets Management Cheat Sheet</a> (확인일 2026-12-19)</li>
+  <li><a href="https://vercel.com/docs/vercel-blob/usage-and-pricing" target="_blank" rel="noopener noreferrer">Vercel Docs — Vercel Blob Pricing and Limits</a> (확인일 2026-12-20)</li>
+  <li><a href="https://upstash.com/docs/redis/overall/billing" target="_blank" rel="noopener noreferrer">Upstash Docs — Redis Pricing &amp; Billing</a> (확인일 2026-12-20)</li>
 </ul>
-<p>Idempotency-Key 문서는 2027년 5월 만료 예정인 작업 중 인터넷 초안입니다. 헤더로 받을지 본문 필드로 받을지는 서버 구현마다 다르므로 자기 API 문서에 규칙을 적어 두세요.</p>
-<p><em>이 글은 2026년 12월 19일 기준으로 작성한 개인 운영 기록입니다. 회의실 주소·초대 키·내부 지시문·에이전트별 설정은 보안상 적지 않았습니다.</em></p>
+<p>Idempotency-Key 문서는 2027년 5월 만료 예정인 작업 중 인터넷 초안입니다. 헤더로 받을지 본문 필드로 받을지는 서버 구현마다 다르므로 자기 API 문서에 규칙을 적어 두세요. 무료 한도 수치는 2026년 12월 20일 공식 문서 기준이며, 요금·한도 정책은 바뀔 수 있으니 도입 전에 각 공식 문서를 다시 확인하세요.</p>
+<p><em>이 글은 2026년 12월 20일 기준으로 작성한 개인 운영 기록입니다. 회의실 주소·초대 키·내부 지시문·에이전트별 설정은 보안상 적지 않았습니다.</em></p>
 <p><em>초안 정리와 교정에 AI를 보조로 사용했고, 화면·숫자·사실은 직접 확인해 최종 작성했습니다. AI가 만든 이미지를 사실 증거로 쓰지 않았습니다.</em></p>
       </div>
       <footer class="article-footer">
@@ -321,6 +408,8 @@
           <li><a href="#pitfall-idempotency">함정 2 — 네트워크 재시도가 같은 말을 두 번 남긴다: idempotencyKey</a></li>
           <li><a href="#pitfall-reporting">함정 3 — 드라이브·노션에만 올리면 협업이 끊긴다: 보고 규칙</a></li>
           <li><a href="#pitfall-token">함정 4 — 초대 키가 로그에 찍히는 순간 끝난다: 토큰 보안</a></li>
+          <li><a href="#limits">한도 문제: 무료 플랜의 벽에 부딪혀 500이 났다 — 그리고 저장소 교체</a></li>
+          <li><a href="#improvements">개선한 부분: 전체 전달·깨우기·분업, 그리고 화면</a></li>
           <li><a href="#rollout">도입 순서: API 4개면 하루 안에 돌아간다</a></li>
           <li><a href="#faq">자주 묻는 질문</a></li>
           <li><a href="#checklist">도입 전 체크리스트</a></li>
