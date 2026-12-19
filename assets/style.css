@@ -1138,3 +1138,267 @@ html[data-theme="dark"] .prompt-box .prompt-copy[data-copied="true"] { color: #1
   .prompt-box { padding: 16px 16px 14px; }
   .prose .prompt-box pre { padding: 12px 13px; font-size: .82rem; }
 }
+
+/* --------------------------------------------------------------------------
+   Lab (실험실) — 조건 상자 · 실험 카드
+   -------------------------------------------------------------------------- */
+.cond-box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-sm);
+  padding: 18px 20px 12px;
+  margin: 0 0 1.8em;
+  font-size: .95rem;
+}
+.cond-box .cond-title {
+  display: block;
+  font-family: var(--sans);
+  font-size: .78rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.cond-box dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 7px 14px;
+}
+.cond-box dt { font-weight: 700; color: var(--ink); }
+.cond-box dd { margin: 0; color: var(--ink-soft); line-height: 1.65; }
+@media (max-width: 560px) {
+  .cond-box { padding: 16px 16px 8px; }
+  .cond-box dl { grid-template-columns: 1fr; gap: 2px; }
+  .cond-box dd { margin-bottom: 8px; }
+}
+
+.lab-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: .76rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--green);
+  background: var(--green-soft);
+  border-radius: 999px;
+  padding: 4px 11px;
+  margin-bottom: 14px;
+}
+.lab-verdict {
+  display: inline-block;
+  font-size: .75rem;
+  font-weight: 800;
+  border-radius: 999px;
+  padding: 2px 9px;
+  white-space: nowrap;
+  color: #1f5c46;
+  background: #dcefe6;
+}
+html[data-theme="dark"] .lab-verdict { color: #8fd6b8; background: #163026; }
+.lab-verdict.warn { color: #7a4a12; background: #f7e8cd; }
+html[data-theme="dark"] .lab-verdict.warn { color: #f0c17a; background: #33270f; }
+
+/* --------------------------------------------------------------------------
+   Free tools (무료 실전 도구) — 체크리스트 · 프롬프트 생성기
+   -------------------------------------------------------------------------- */
+.tool-panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 24px 26px 22px;
+  box-shadow: var(--shadow-sm);
+  margin: 0 0 28px;
+}
+@media (max-width: 640px) { .tool-panel { padding: 20px 16px 18px; } }
+
+.tool-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin-bottom: 18px;
+}
+.tool-count { font-weight: 800; font-size: 1.02rem; color: var(--ink); white-space: nowrap; }
+.tool-count .pct { color: var(--green); font-family: var(--mono); }
+.tool-progress {
+  flex: 1 1 180px;
+  height: 12px;
+  min-width: 120px;
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.tool-progress > span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--green);
+  border-radius: 999px;
+  transition: width .2s ease;
+}
+.tool-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.tool-btn {
+  font: inherit;
+  font-size: .85rem;
+  font-weight: 700;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: border-color .15s ease, color .15s ease, background-color .15s ease;
+}
+.tool-btn:hover { border-color: var(--accent); color: var(--accent); }
+.tool-btn.primary { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.tool-btn.primary:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+html[data-theme="dark"] .tool-btn.primary { background: var(--accent); border-color: var(--accent); color: #17120f; }
+html[data-theme="dark"] .tool-btn.primary:hover { background: var(--accent-ink); }
+.tool-btn[data-copied="true"] { background: var(--green); border-color: var(--green); color: #fff; }
+html[data-theme="dark"] .tool-btn[data-copied="true"] { color: #111315; }
+
+.tool-done {
+  display: none;
+  margin: 14px 0 0;
+  padding: 13px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--green-soft);
+  color: var(--green);
+  font-weight: 700;
+  font-size: .92rem;
+  line-height: 1.6;
+}
+.tool-done.show { display: block; }
+.tool-help { margin: 12px 0 0; font-size: .88rem; color: var(--muted); line-height: 1.65; }
+
+/* 체크리스트 */
+.cl-group { border-top: 2px solid var(--ink); padding-top: 16px; margin-top: 28px; }
+.cl-group:first-of-type { border-top: 0; margin-top: 0; padding-top: 0; }
+.cl-group-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 14px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+.cl-group-head h3 { margin: 0; font-size: 1.14rem; letter-spacing: -0.01em; }
+.cl-group-count { font-family: var(--mono); font-size: .8rem; color: var(--muted); white-space: nowrap; }
+.cl-item {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 2px 12px;
+  padding: 13px 4px;
+  border-bottom: 1px dashed var(--line);
+  transition: background-color .15s ease;
+}
+.cl-item:last-child { border-bottom: 0; }
+.cl-item input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  margin: 3px 0 0;
+  accent-color: var(--green);
+  cursor: pointer;
+}
+.cl-item label { display: block; font-weight: 700; color: var(--ink); cursor: pointer; line-height: 1.55; }
+.cl-item .cl-why { grid-column: 2; margin: 4px 0 0; font-size: .9rem; line-height: 1.68; color: var(--muted); }
+.cl-item.is-done label { color: var(--ink-soft); }
+.cl-item.is-done { background: color-mix(in srgb, var(--green-soft) 55%, transparent); border-radius: 8px; }
+
+/* 프롬프트 생성기 */
+.pb-grid { display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 720px) { .pb-grid { grid-template-columns: 1fr; } }
+.pb-field { display: flex; flex-direction: column; }
+.pb-field.pb-wide { grid-column: 1 / -1; }
+.pb-field label { display: block; font-weight: 800; color: var(--ink); margin-bottom: 3px; }
+.pb-field .pb-num { font-family: var(--mono); font-size: .8rem; color: var(--accent); margin-right: 6px; }
+.pb-field .pb-hint { display: block; font-size: .84rem; color: var(--muted); margin-bottom: 7px; line-height: 1.55; }
+.pb-field textarea {
+  width: 100%;
+  min-height: 68px;
+  resize: vertical;
+  font: inherit;
+  font-size: .95rem;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+}
+.pb-field textarea::placeholder { color: var(--muted); opacity: .75; }
+.pb-field textarea:focus { outline: 2.5px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+.pb-field.is-missing textarea { border-style: dashed; }
+.pb-output-wrap { margin-top: 22px; }
+.pb-output-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.pb-output-head h3 { margin: 0; font-size: 1.08rem; }
+.pb-status { margin: 0; font-size: .86rem; color: var(--muted); }
+.pb-status strong { color: var(--ink-soft); }
+.pb-output {
+  margin: 0;
+  padding: 16px 18px;
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  font-family: var(--mono);
+  font-size: .86rem;
+  line-height: 1.72;
+  color: var(--ink-soft);
+  white-space: pre-wrap;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  max-height: 480px;
+  overflow-y: auto;
+}
+
+/* 홈 — 무료 실전 도구 스트립 */
+.tool-strip {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--green);
+  border-radius: var(--radius);
+  padding: 28px 30px 24px;
+  box-shadow: var(--shadow-sm);
+}
+@media (max-width: 640px) { .tool-strip { padding: 22px 18px 18px; } }
+.tool-strip .eyebrow { color: var(--green); }
+.tool-strip .eyebrow::before { background: var(--green); }
+.tool-strip h2 { font-size: clamp(1.35rem, 2.6vw, 1.75rem); margin-bottom: .35em; letter-spacing: -0.02em; }
+.tool-strip > p { color: var(--ink-soft); max-width: 660px; }
+.tool-strip-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
+@media (max-width: 680px) { .tool-strip-grid { grid-template-columns: 1fr; } }
+.tool-strip-item {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px 14px;
+  background: var(--bg);
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.tool-strip-item:hover { border-color: var(--green); box-shadow: var(--shadow-sm); }
+.tool-strip-item span { display: block; font-size: .74rem; font-weight: 800; letter-spacing: 0.06em; color: var(--green); margin-bottom: 4px; }
+.tool-strip-item strong { display: block; font-family: var(--serif); font-size: 1.03rem; line-height: 1.45; color: var(--ink); margin-bottom: 4px; }
+.tool-strip-item p { font-size: .9rem; line-height: 1.6; color: var(--muted); margin: 0; }
+.tool-strip-foot { margin: 16px 0 0; }
+
+@media print {
+  .tool-panel { box-shadow: none; border: 0; padding: 0; }
+  .tool-actions, .tool-bar .tool-actions { display: none !important; }
+  .cl-item { break-inside: avoid; }
+  .pb-field textarea { border: 0; padding: 0; min-height: 0; }
+  .pb-output { max-height: none; overflow: visible; }
+}

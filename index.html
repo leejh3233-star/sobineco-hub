@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=20261219f">
+<link rel="stylesheet" href="assets/style.css?v=20261220a">
 <script>(function(){try{var t=localStorage.getItem('sobineco-theme');if(!t)t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <!-- Google AdSense: 승인 후 이 위치에 AdSense 스크립트를 넣습니다. README.md의 '애드센스 연동' 참고 -->
 <!-- Google tag (gtag.js) -->
@@ -92,10 +92,11 @@
     </a>
     <nav class="site-nav" aria-label="주요 메뉴">
       <a href="./" aria-current="page">홈</a>
-        <a href="guides/">가이드</a>
-        <a href="apps/">앱</a>
-        <a href="about/">소개</a>
-        <a href="contact/">문의</a>
+      <a href="guides/">가이드</a>
+      <a href="lab/">실험실</a>
+      <a href="apps/">앱·도구</a>
+      <a href="about/">소개</a>
+      <a href="contact/">문의</a>
     </nav>
     <button class="theme-toggle" type="button" id="themeToggle" aria-label="다크 모드로 전환" aria-pressed="false">
       <span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">다크</span>
@@ -110,11 +111,11 @@
     <p class="hero-lead">85년생 소띠 부부와 21년생 소띠 아들의 가족 채널 ‘소B네’에서 출발한 1인 생활·AI 실용 도구 스튜디오입니다. 검색해도 광고뿐인 이야기 대신, 오늘 바로 해 볼 수 있는 절차와 기준을 정리합니다.</p>
     <div class="btn-row">
       <a class="btn btn-primary" href="guides/">실용 가이드 읽기 <span class="arrow" aria-hidden="true">→</span></a>
-      <a class="btn btn-ghost" href="apps/">운영 중인 앱 보기</a>
+      <a class="btn btn-ghost" href="apps/">앱·도구 보기</a>
     </div>
     <ul class="hero-meta">
       <li>실용 가이드 7편</li>
-      <li>무료 웹앱·도구 공개 중</li>
+      <li>실험실 2편 · 무료 도구 2종</li>
       <li>광고·제휴는 숨기지 않습니다</li>
     </ul>
   </div>
@@ -176,6 +177,32 @@
   </div>
 </section>
 
+<section class="section" id="lab">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">이번 주 실험실</h2>
+        <p class="section-desc">가이드가 결론이라면, 실험실은 거기까지 오는 동안 부딪힌 것의 기록입니다. 조건·실측 수치·실패를 그대로 남깁니다.</p>
+      </div>
+      <a class="section-link" href="lab/">실험실 전체 보기 →</a>
+    </div>
+    <div class="grid grid-2">
+      <a class="card card-link" href="lab/cloudbowl-browser-qa/">
+        <span class="lab-badge">실험 #01 · 1인 개발</span>
+        <h3 class="card-title">구름어항 0.4.1 실사용 브라우저 검수기 — 새로고침 중복 보상·Fold 화면 검증</h3>
+        <p class="card-summary">Playwright Chromium 헤드리스에서 원정을 실제 조작으로 완주한 기록. 1번 목표 282점·2번 목표 만료 822점, 새로고침 후 localStorage 바이트 동일·중복 보상 0건, 373×830 접힘·717×830 펼침에서 가로 넘침 0건을 확인했습니다.</p>
+        <div class="card-foot"><span>2026. 12. 20.</span><span class="dot">·</span><span>약 7분</span><span class="card-more">읽기 →</span></div>
+      </a>
+      <a class="card card-link" href="lab/tistory-daily-limit-automation/">
+        <span class="lab-badge">실험 #02 · 블로그 운영</span>
+        <h3 class="card-title">티스토리 1일 15건 공개 한도 대응기 — 비공개 저장 후 자정 리셋 자동 공개 전환 실측</h3>
+        <p class="card-summary">공개 발행 한도 알림에 막힌 두 글을 비공개로 저장하고, 00:05·00:08 예약으로 자정 리셋 직후 공개 전환했습니다. 00:11·00:13 전환 완료와 익명 요청 403 → HTTP 200 확인 과정을 정리했습니다.</p>
+        <div class="card-foot"><span>2026. 12. 20.</span><span class="dot">·</span><span>약 7분</span><span class="card-more">읽기 →</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
 <section class="section">
   <div class="wrap">
     <div class="section-head">
@@ -183,7 +210,7 @@
         <h2 class="section-title">운영 중인 앱·도구</h2>
         <p class="section-desc">가입 없이, 무료로 쓸 수 있는 것부터 공개합니다.</p>
       </div>
-      <a class="section-link" href="apps/">앱 자세히 보기 →</a>
+      <a class="section-link" href="apps/">앱·도구 전체 보기 →</a>
     </div>
     <div class="app-grid">
       <a class="card app-card app-card-featured card-link" href="https://sonsapass-2027-share.vercel.app/" target="_blank" rel="noopener">
@@ -199,6 +226,29 @@
           <div class="card-foot"><span>학습</span><span class="dot">·</span><span>sonsapass-2027-share.vercel.app</span><span class="card-more">열기 ↗</span></div>
         </div>
       </a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="tool-strip">
+      <p class="eyebrow">Free Tools</p>
+      <h2>무료 실전 도구 2종을 공개했습니다</h2>
+      <p>읽고 끝내지 않도록 브라우저에서 직접 체크하거나 입력해 쓰는 도구입니다. 도구마다 무엇을 해결하는지·쓰는 법·이것으로 안 되는 것·기준일을 본문에 함께 적었습니다.</p>
+      <div class="tool-strip-grid">
+        <a class="tool-strip-item" href="apps/adsense-checklist/">
+          <span>무료 도구 ① · 사이트 점검</span>
+          <strong>애드센스 승인 전 필수 점검 체크리스트</strong>
+          <p>도메인·HTTPS·ads.txt·Search Console·정책 페이지·콘텐츠 품질을 21개 항목으로 점검하고 진행률을 확인합니다.</p>
+        </a>
+        <a class="tool-strip-item" href="apps/ai-context-prompt-builder/">
+          <span>무료 도구 ② · AI 활용</span>
+          <strong>AI 작업 6칸 맥락 설계 &amp; 프롬프트 점검표</strong>
+          <p>목표·대상·제약·출력형식·금지사항·검증기준을 채우면 복사용 마크다운 프롬프트가 만들어집니다.</p>
+        </a>
+      </div>
+      <p class="tool-strip-foot"><a class="section-link" href="apps/">앱·도구 전체 보기 →</a></p>
     </div>
   </div>
 </section>
@@ -252,7 +302,8 @@
       <ul>
         <li><a href="./">홈</a></li>
         <li><a href="guides/">실용 가이드</a></li>
-        <li><a href="apps/">운영 앱</a></li>
+        <li><a href="lab/">실험실</a></li>
+        <li><a href="apps/">앱·도구</a></li>
         <li><a href="about/">소개</a></li>
       </ul>
     </nav>

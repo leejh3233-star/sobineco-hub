@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>티스토리 1일 15건 공개 한도 대응기 — 비공개 저장 후 자정 리셋 자동 공개 전환 실측 | 실험실 | 소B네 컴퍼니 · SoBine Co.</title>
+<meta name="description" content="티스토리 공개 발행 한도 알림에 막힌 두 글을 비공개로 저장하고, 00:05·00:08 예약으로 자정 리셋 직후 공개 전환한 실제 기록. 00:11·00:13 전환 완료, 익명 요청 403 → HTTP 200 확인, 계정 합산 1일 15건(가입 시기별 15/30건)·00시 리셋 등 공식 FAQ 기준을 함께 정리했습니다.">
+<link rel="canonical" href="https://sobine.co.kr/lab/tistory-daily-limit-automation/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111315" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="소B네 컴퍼니 · SoBine Co.">
+<meta property="og:title" content="티스토리 1일 15건 공개 한도 대응기 — 비공개 저장 후 자정 리셋 자동 공개 전환 실측">
+<meta property="og:description" content="티스토리 공개 발행 한도 알림에 막힌 두 글을 비공개로 저장하고, 00:05·00:08 예약으로 자정 리셋 직후 공개 전환한 실제 기록. 00:11·00:13 전환 완료, 익명 요청 403 → HTTP 200 확인.">
+<meta property="og:url" content="https://sobine.co.kr/lab/tistory-daily-limit-automation/">
+<meta property="og:image" content="https://sobine.co.kr/assets/logo-sobi-3d.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://sobine.co.kr/assets/logo-sobi-3d.png">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" sizes="180x180">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="../../assets/style.css?v=20261220a">
+<script>(function(){try{var t=localStorage.getItem('sobineco-theme');if(!t)t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<!-- Google AdSense: 승인 후 이 위치에 AdSense 스크립트를 넣습니다. README.md의 '애드센스 연동' 참고 -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G6K3BQ46N5"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-G6K3BQ46N5');
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "티스토리 1일 15건 공개 한도 대응기 — 비공개 저장 후 자정 리셋 자동 공개 전환 실측",
+  "description": "티스토리 공개 발행 한도 알림에 막힌 두 글을 비공개로 저장하고, 00:05·00:08 예약으로 자정 리셋 직후 공개 전환한 실제 기록. 00:11·00:13 전환 완료, 익명 요청 403 → HTTP 200 확인, 계정 합산 1일 15건(가입 시기별 15/30건)·00시 리셋 등 공식 FAQ 기준을 함께 정리했습니다.",
+  "datePublished": "2026-12-20",
+  "dateModified": "2026-12-20",
+  "inLanguage": "ko",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://sobine.co.kr/lab/tistory-daily-limit-automation/"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "이준형",
+    "jobTitle": "소B네 컴퍼니 운영자",
+    "url": "https://sobine.co.kr/about/#author"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "소B네 컴퍼니",
+    "url": "https://sobine.co.kr/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://sobine.co.kr/assets/logo-sobi-3d.png",
+      "width": 512,
+      "height": 512
+    },
+    "sameAs": [
+      "https://www.youtube.com/channel/UCO6UcIZk6bZjfWuXBB1r4xw",
+      "https://www.instagram.com/sobine.family/",
+      "https://www.threads.com/@sobine.family",
+      "https://www.tiktok.com/@sobine.family",
+      "https://www.facebook.com/profile.php?id=61595602174187"
+    ]
+  }
+}
+</script>
+<noscript><style>.theme-toggle{display:none}</style></noscript>
+</head>
+<body class="article-page">
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../" aria-label="소B네 컴퍼니 홈">
+      <img class="brand-logo" src="../../assets/logo-sobi-3d.webp" alt="" width="44" height="44" decoding="async">
+      <span class="brand-text"><strong>소B네 컴퍼니</strong><small>SoBine Co.</small></span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="../../">홈</a>
+      <a href="../../guides/">가이드</a>
+      <a href="../../lab/" aria-current="page">실험실</a>
+      <a href="../../apps/">앱·도구</a>
+      <a href="../../about/">소개</a>
+      <a href="../../contact/">문의</a>
+    </nav>
+    <button class="theme-toggle" type="button" id="themeToggle" aria-label="다크 모드로 전환" aria-pressed="false">
+      <span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">다크</span>
+    </button>
+  </div>
+</header>
+<main id="main">
+<div class="wrap page">
+  <nav class="breadcrumb" aria-label="위치">
+    <ol>
+      <li><a href="../../">홈</a></li>
+      <li><a href="../">실험실</a></li>
+      <li aria-current="page">실험 #02 · 블로그 운영</li>
+    </ol>
+  </nav>
+  <div class="article-layout">
+    <article>
+      <header class="article-header">
+        <span class="card-tag">실험 #02 · 블로그 운영</span>
+        <h1 class="article-title">티스토리 1일 15건 공개 한도 대응기 — 비공개 저장 후 자정 리셋 자동 공개 전환 실측</h1>
+        <p class="article-lead">12월 19일, 여러 블로그에 하루 한 편씩 올리던 날 마지막 두 글이 “하루에 새롭게 공개 발행할 수 있는 글은 최대 15개까지입니다” 알림에 막혔습니다. 원고를 날리지 않고 비공개로 저장한 뒤, 자정 리셋 직후 자동으로 공개 전환하는 1회성 예약을 걸어 두었고 두 글이 모두 공개됐습니다. 막힌 화면, 네 가지 시도, 00:05·00:08 예약과 00:11·00:13 전환, 익명 요청 403 → HTTP 200 확인까지 그대로 적습니다.</p>
+        <div class="article-meta">
+          <span>발행 2026년 12월 20일</span><span class="dot">·</span>
+          <span>기준 2026년 12월 19일 17:08 ~ 20일 00:13 KST</span><span class="dot">·</span>
+          <span>읽는 시간 약 7분</span>
+        </div>
+        <p class="article-byline">글: <a href="../../about/#author">이준형</a> · 소B네 컴퍼니 운영자 · <a href="../../editorial/">편집 원칙</a></p>
+      </header>
+      <div class="prose">
+<div class="summary-box">
+  <span class="summary-title">한 줄 요약</span>
+  <ul>
+    <li>티스토리 공개 발행 한도는 <strong>계정당 1일 15건</strong>(2018-10-22 이전 초대장 가입 계정은 30건), 여러 블로그를 합산하고 <strong>한국시간 00시에 리셋</strong>됩니다.</li>
+    <li>한도 알림이 뜨면 반복 클릭은 소용없습니다. 원고는 <strong>비공개로 저장</strong>하고, 자정 직후 <strong>1회성 예약</strong>으로 공개 전환합니다.</li>
+    <li>이번 실측: #132는 <strong>00:11</strong>, #127은 <strong>00:13 KST</strong>에 공개 전환 완료. 전환 전 익명 요청 <strong>403</strong> → 전환 후 <strong>HTTP 200</strong>(#132 본문 91,170바이트).</li>
+    <li>주의: <strong>비공개→공개 전환도 전환한 날의 공개 발행 수</strong>에 포함됩니다. 예약 글도 예약을 등록한 날로 계산됩니다.</li>
+  </ul>
+</div>
+<div class="cond-box">
+  <span class="cond-title">실험 조건</span>
+  <dl>
+    <dt>기간</dt><dd>2026-12-19 17:08 ~ 2026-12-20 00:13 KST</dd>
+    <dt>대상</dt><dd>티스토리 블로그 2곳(재료를 아는 식탁 · 기차로 읽는 여행), 같은 계정 소유</dd>
+    <dt>글</dt><dd>#132 「겨울 굴 고르기와 보관: 포장의 ‘가열조리용’ 표시부터 확인하고 85℃ 1분 익히세요」 3,787자 · #127 「12월 겨울 KTX-이음 강릉 당일치기: 청량리역 시간표와 강릉역 도보·버스 동선」 6,206자</dd>
+    <dt>환경</dt><dd>데스크톱 원격 브라우저(저장된 로그인 프로필) + 익명 curl(브라우저 UA)</dd>
+    <dt>비용</dt><dd>0원 — 티스토리 무료 블로그</dd>
+    <dt>막힌 지점</dt><dd>공개 발행 한도 alert “하루에 새롭게 공개 발행할 수 있는 글은 최대 15개까지입니다.”</dd>
+  </dl>
+</div>
+
+<h2 id="alert">막힌 날 — 같은 알림이 세 경로에서 모두 떴다</h2>
+<p>평소처럼 새 글을 쓰고 <code>공개 발행</code>을 눌렀는데, 저장이 끝나는 대신 알림창이 떴습니다. 문구는 <strong>“하루에 새롭게 공개 발행할 수 있는 글은 최대 15개까지입니다.”</strong> 처음에는 화면 문제인 줄 알고 다른 경로로도 시도했습니다. 결과는 모두 같았습니다.</p>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>시도한 경로</th><th>결과</th></tr></thead>
+    <tbody>
+      <tr><td>새 글 화면에서 <code>공개 발행</code> 클릭 (2회)</td><td>같은 한도 alert — 공개 발행 불가</td></tr>
+      <tr><td>글 수정 화면에서 <code>공개</code> 선택 후 <code>공개 발행</code></td><td>같은 한도 alert</td></tr>
+      <tr><td>글 관리 목록에서 <code>비공개 → 공개</code> 라디오 전환</td><td>상태 변화 없음</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>그날 확인된 공개 발행은 다른 블로그 한 편(10:27)과 새벽에 만든 안내 페이지 몇 개뿐이라, 내가 세어 보기에는 15건에 한참 못 미쳤습니다. 실제로는 한참 전에 한도가 소진된 상태였는데, 소진 내역은 티스토리 내부에서만 확인할 수 있어 화면에 숫자로 나오지 않습니다. 여기서 “아직 안 찼는데 오류다”라고 반복해서 누르는 것이 가장 나쁜 선택이었습니다.</p>
+
+<h2 id="rule">한도 기준을 공식 안내로 다시 확인했다</h2>
+<p>추측으로 판단하지 않기 위해 티스토리 운영사 Daum 고객센터의 기능 문의 도움말을 다시 읽었습니다. 정리하면 이렇습니다.</p>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>항목</th><th>공식 안내 내용</th></tr></thead>
+    <tbody>
+      <tr><td><strong>공개 발행 한도</strong></td><td>계정당 하루 <strong>15건</strong>. 단, 2018-10-22 이전에 초대장으로 가입한 계정은 하루 <strong>30건</strong></td></tr>
+      <tr><td><strong>작성(저장) 한도</strong></td><td>가입 시기와 무관하게 계정당 하루 <strong>50건</strong> — 비공개 작성·공개 발행·예약 발행·API 작성·공지·페이지 작성 포함</td></tr>
+      <tr><td><strong>여러 블로그 합산</strong></td><td>한 계정에서 여러 블로그를 운영해도 <strong>계정 기준으로 합산</strong></td></tr>
+      <tr><td><strong>리셋 시각</strong></td><td>한국시간 <strong>00시</strong>에 다시 15건(또는 30건)·50건 한도가 열림</td></tr>
+      <tr><td><strong>예약 발행</strong></td><td>예약 날짜가 아니라 <strong>예약을 등록한 날</strong>의 공개 발행 수로 계산</td></tr>
+      <tr><td><strong>비공개 → 공개 전환</strong></td><td>전환하는 <strong>날짜</strong>의 공개 발행 수가 1건 늘어남</td></tr>
+      <tr><td><strong>영향 없는 작업</strong></td><td>단순 내용 수정, 예약 일시 변경, 글 삭제</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>이 표에서 이번 상황을 바로 풀 수 있었습니다. 공개 발행 15건은 “이 블로그에서 오늘 몇 편 썼는지”가 아니라 <strong>계정 전체에서 오늘 공개로 내보낸 모든 글</strong>을 세는 숫자이고, 다음 날로 예약해서 오늘 등록해도 오늘 몫이 됩니다. 반대로 비공개 저장은 공개 발행 한도가 아니라 작성 한도(50건)만 씁니다. 그래서 원고를 <strong>비공개로 저장</strong>해 두고, 00시가 지난 뒤 <strong>공개로 전환</strong>하면 됩니다.</p>
+
+<h2 id="response">대응 — 비공개 저장 → 자정 직후 1회성 전환 예약</h2>
+<p>첫 번째 글(#132)은 17:08 KST에 글 ID 132로 비공개 저장했습니다. 두 번째 글(#127)은 21:16:57 KST에 글 ID 127로 비공개 저장했습니다. 두 글 모두 제목·카테고리·태그·본문·글 ID가 그대로 보존됐고, 글 작성 시각도 원래 시각으로 유지됐습니다.</p>
+<p>그다음 0시 리셋 직후로 1회성 전환 예약을 걸었습니다. 한참 뒤에 몰리지 않도록 글마다 조금씩 시간을 나눴습니다.</p>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>글</th><th>비공개 저장</th><th>예약 시각</th><th>예약 실행</th><th>공개 전환 완료</th><th>전환 전 익명 요청</th><th>전환 후 익명 요청</th></tr></thead>
+    <tbody>
+      <tr><td><strong>#132</strong> 재료를 아는 식탁 · 겨울 굴 고르기와 보관 (3,787자)</td><td>2026-12-19 17:08 KST</td><td>2026-12-20 <strong>00:05</strong></td><td>00:09</td><td><strong>00:11</strong></td><td>403</td><td><strong>200</strong> · 91,170바이트</td></tr>
+      <tr><td><strong>#127</strong> 기차로 읽는 여행 · 12월 겨울 KTX-이음 강릉 당일치기 (6,206자)</td><td>2026-12-19 21:16:57 KST</td><td>2026-12-20 <strong>00:08</strong></td><td>00:12</td><td><strong>00:13</strong></td><td>403</td><td><strong>200</strong></td></tr>
+    </tbody>
+  </table>
+</div>
+<p>예약은 정시에 딱 맞춰 실행되지 않고 몇 분 늦게(유연 실행) 돌았습니다. 공개 전환 경로는 두 글이 같았습니다.</p>
+<ol class="steps">
+  <li>글 관리 목록에서 해당 글을 열고 <strong>수정 화면</strong>(<code>/manage/newpost/글ID</code>)으로 들어갑니다.</li>
+  <li><strong>완료</strong>를 눌러 발행정보 입력폼을 엽니다.</li>
+  <li>발행정보에서 <strong>공개</strong> 라디오를 선택하고 <strong>공개 발행</strong>을 누릅니다.</li>
+  <li>글 관리 목록으로 정상 복귀한 뒤, 해당 글의 <strong>‘비공개’ 표시가 사라졌는지</strong> 확인합니다. 같은 목록의 다른 비공개 글에는 ‘비공개’ 표시가 그대로 남아 있어, 이 글만 공개로 바뀐 것도 구분할 수 있었습니다.</li>
+</ol>
+<p>이전 날 막혔던 한도 alert는 0시가 지난 뒤에는 더 이상 뜨지 않았습니다.</p>
+
+<h2 id="verify">확인 — 로그인 화면이 아니라 익명 요청으로 HTTP 200을 봤다</h2>
+<p>공개로 바꿨다는 확인을 로그인된 브라우저 화면만으로 끝내지 않았습니다. 로그인 상태에서는 비공개 글도 관리자에게 다르게 보일 수 있기 때문입니다. 그래서 <strong>로그인 정보가 없는 익명 요청</strong>에 일반 브라우저와 같은 User-Agent만 붙여 상태 코드와 본문을 확인했습니다.</p>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>확인 항목</th><th>#132 (재료를 아는 식탁)</th><th>#127 (기차로 읽는 여행)</th></tr></thead>
+    <tbody>
+      <tr><td>전환 전 익명 요청</td><td>403</td><td>403</td></tr>
+      <tr><td>전환 후 익명 요청</td><td><strong>200</strong> · 응답 91,170바이트</td><td><strong>200</strong></td></tr>
+      <tr><td>제목·본문 포함</td><td>제목과 본문 표시 확인 — ‘식품의약품안전처는 굴 포장에…’ 등 85℃ 관련 문장 17회 매치</td><td>제목·본문 정상 표시</td></tr>
+      <tr><td>블로그 홈·카테고리 노출</td><td>홈 200 · ‘손질과 조리 기초’ 카테고리 200에서 노출 확인</td><td>홈 200 · ‘열차 이용·여행 준비’ 카테고리 200에서 노출 확인</td></tr>
+      <tr><td>브라우저 최종 확인</td><td>글 페이지를 직접 열어 제목·본문·표·태그·관련글이 그대로 렌더링되는 것 확인 후 세션 종료</td><td>같은 방식으로 페이지 렌더링 확인 후 세션 종료</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>HTTP 200은 “익명 방문자가 실제로 볼 수 있다”는 증거입니다. 여기에 블로그 홈과 카테고리 목록에도 글이 떴는지까지 확인해, 주소만 열리고 목록에는 안 보이는 상태를 걸러냈습니다.</p>
+
+<h2 id="rules">이번 경험에서 남는 규칙 6가지</h2>
+<ol>
+  <li><strong>한도 alert가 뜨면 즉시 멈춥니다.</strong> 같은 알림을 반복해도 상태는 바뀌지 않고, 화면만 헷갈립니다.</li>
+  <li><strong>원고는 비공개로 저장합니다.</strong> 비공개 저장은 작성 한도(하루 50건)만 쓰므로 공개 한도에 막혀도 원고를 지키고 글 ID를 받을 수 있습니다.</li>
+  <li><strong>한도는 계정 전체 합산으로 봅니다.</strong> 지금 보고 있는 블로그가 아니라, 같은 계정의 모든 블로그에서 오늘 공개·예약 등록·전환한 글을 더해 셉니다.</li>
+  <li><strong>다음 날 예약으로 우회할 수 없습니다.</strong> 예약은 예약 날짜가 아니라 등록한 날, 비공개→공개 전환은 전환한 날의 몫으로 들어갑니다.</li>
+  <li><strong>자정 직후로 1회성 전환을 예약합니다.</strong> 00:05·00:08처럼 시간을 나누고, 몇 분 늦게 실행될 수 있음을 감안합니다.</li>
+  <li><strong>전환 후에는 익명 요청으로 확인합니다.</strong> 전환 전 403, 전환 후 200과 본문 포함 여부까지 봐야 끝난 것입니다.</li>
+</ol>
+<div class="callout">
+  <strong class="callout-title">알아 둘 한계</strong>
+  <p>이번 자동 전환은 저장된 브라우저 프로필의 로그인이 유지돼 있어 가능했습니다. 로그인이 풀리거나 티스토리 화면이 바뀌면 예약이 실패할 수 있으니, 예약 실행 뒤에는 반드시 전환 결과와 익명 HTTP 200을 직접 확인해야 합니다.</p>
+</div>
+
+<h2 id="limits">예상과 달랐던 점과 기준일</h2>
+<ul>
+  <li><strong>“아직 15건 안 찼는데?”라는 착각</strong> — 화면에 공개 발행 수가 나오지 않아 직접 센 숫자와 실제가 달랐습니다. 계정 합산·예약 등록·전환분이 같이 계산된다는 점을 공식 안내로 확인하고 나서야 이해됐습니다.</li>
+  <li><strong>예약 시각과 실행 시각의 차이</strong> — 00:05 예약이 00:09에, 00:08 예약이 00:12에 실행됐습니다. 자정 직후에는 몇 분 여유를 두는 편이 안전합니다.</li>
+  <li><strong>정책·UI는 바뀔 수 있습니다</strong> — 이 글의 기준일은 2026-12-20이며, 한도 수치(15건·30건·50건)와 화면 구성은 Daum 고객센터 공식 안내와 그날 화면 기준입니다. 시도 전에 공식 안내를 다시 확인하세요.</li>
+  <li><strong>이 블로그는 티스토리와 별개입니다</strong> — 이 글은 위 실험의 기록이며, 티스토리 운영 정책을 바꾸거나 우회하는 방법을 권하는 글이 아닙니다. 공개 발행 한도는 공식 안내 범위 안에서 계획적으로 관리했습니다.</li>
+</ul>
+
+<h2 id="sources">공식 출처</h2>
+<ul>
+  <li><a href="https://cs.daum.net/faq/service/2036/category/60784/detail/39668" target="_blank" rel="noopener noreferrer">Daum 고객센터 — 티스토리 기능 문의 도움말 (계정 당 1일 새 글 작성 및 공개 발행 수 제한)</a> (확인일 2026-12-20)</li>
+</ul>
+<p>한도 기준과 여러 블로그 합산·예약 등록일·비공개 전환 계산은 위 공식 안내를 따랐고, 403/200·전환 시각·본문 바이트 수는 제가 직접 실행해 기록한 값입니다. 함께 보면 좋은 글로는 <a href="../../guides/blog-content-quality-structure/">블로그 노출이 줄었을 때 콘텐츠 구조 점검 6원칙</a>, <a href="../../guides/family-routine-automation/">육아·가정 생활비·일정 자동화 루틴 5단계</a>, <a href="../../guides/life-admin-checklist/">무료 체험·공공 예약·환급금, 놓치지 않는 일상 행정 체크리스트</a>가 있고, 사이트 점검에는 <a href="../../apps/adsense-checklist/">애드센스 승인 전 필수 점검 체크리스트</a>를 쓸 수 있습니다.</p>
+<p><em>이 글은 2026년 12월 20일 기준으로 작성한 개인 운영 기록입니다. 계정 정보·로그인 정보·내부 도구 설정은 보안상 적지 않았습니다.</em></p>
+<p><em>초안 정리와 교정에 AI를 보조로 사용했고, 화면·숫자·사실은 직접 확인해 최종 작성했습니다. AI가 만든 이미지를 사실 증거로 쓰지 않았습니다.</em></p>
+      </div>
+      <footer class="article-footer">
+        <div class="author-box">
+          <span class="brand-mark" aria-hidden="true">소B</span>
+          <div>
+            <strong><a href="../../about/#author">이준형</a> · 소B네 컴퍼니 운영자</strong>
+            <p>경남 양산에서 1인 콘텐츠 사업과 웹앱을 운영합니다. 직접 써 보고 확인한 것만, 조건과 주의점까지 적습니다. <a href="../../editorial/">편집 원칙</a></p>
+          </div>
+        </div>
+        <section class="related" aria-label="함께 보면 좋은 글">
+          <h2>이어서 읽으면 좋은 글</h2>
+          <div class="related-grid">
+            <a class="related-card" href="../../guides/blog-content-quality-structure/">
+              <span>블로그 운영</span>
+              <strong>블로그 노출이 줄었을 때 콘텐츠 구조 점검 6원칙</strong>
+            </a>
+            <a class="related-card" href="../../guides/family-routine-automation/">
+              <span>생활 자동화</span>
+              <strong>육아·가정 생활비·일정 자동화 루틴 5단계</strong>
+            </a>
+            <a class="related-card" href="../../apps/adsense-checklist/">
+              <span>무료 도구 ①</span>
+              <strong>애드센스 승인 전 필수 점검 체크리스트</strong>
+            </a>
+            <a class="related-card" href="../cloudbowl-browser-qa/">
+              <span>실험 #01 · 1인 개발</span>
+              <strong>구름어항 0.4.1 실사용 브라우저 검수기 — 새로고침 중복 보상·Fold 화면 검증</strong>
+            </a>
+          </div>
+        </section>
+        <div class="channels-row">
+          <h2>공식 채널</h2>
+          <ul>
+            <li><a href="https://www.youtube.com/channel/UCO6UcIZk6bZjfWuXBB1r4xw" target="_blank" rel="noopener">유튜브</a></li>
+            <li><a href="https://www.instagram.com/sobine.family/" target="_blank" rel="noopener">인스타</a></li>
+            <li><a href="https://www.threads.com/@sobine.family" target="_blank" rel="noopener">스레드</a></li>
+            <li><a href="https://www.tiktok.com/@sobine.family" target="_blank" rel="noopener">틱톡</a></li>
+            <li><a href="https://www.facebook.com/profile.php?id=61595602174187" target="_blank" rel="noopener">페이스북</a></li>
+          </ul>
+        </div>
+      </footer>
+    </article>
+    <aside>
+      <nav class="toc" aria-label="목차">
+        <h2>목차</h2>
+        <ol>
+          <li><a href="#alert">막힌 날 — 같은 알림이 세 경로에서 모두 떴다</a></li>
+          <li><a href="#rule">한도 기준을 공식 안내로 다시 확인했다</a></li>
+          <li><a href="#response">대응 — 비공개 저장 → 자정 직후 1회성 전환 예약</a></li>
+          <li><a href="#verify">확인 — 로그인 화면이 아니라 익명 요청으로 HTTP 200을 봤다</a></li>
+          <li><a href="#rules">이번 경험에서 남는 규칙 6가지</a></li>
+          <li><a href="#limits">예상과 달랐던 점과 기준일</a></li>
+          <li><a href="#sources">공식 출처</a></li>
+        </ol>
+      </nav>
+    </aside>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="../../">
+        <span class="brand-mark" aria-hidden="true">소B</span>
+        <span class="brand-text"><strong>소B네 컴퍼니</strong><small>SoBine Co.</small></span>
+      </a>
+      <p>85년생 소띠 부부와 21년생 소띠 아들의 ‘소B네’에서 출발한 1인 생활·AI 실용 도구 스튜디오입니다.</p>
+    </div>
+    <nav aria-label="사이트 안내">
+      <h2>사이트</h2>
+      <ul>
+        <li><a href="../../">홈</a></li>
+        <li><a href="../../guides/">실용 가이드</a></li>
+        <li><a href="../../lab/">실험실</a></li>
+        <li><a href="../../apps/">앱·도구</a></li>
+        <li><a href="../../about/">소개</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="운영 안내">
+      <h2>운영 안내</h2>
+      <ul>
+        <li><a href="../../contact/">문의</a></li>
+        <li><a href="../../privacy/">개인정보처리방침</a></li>
+        <li><a href="../../editorial/">편집 원칙</a></li>
+        <li><a href="../../terms/">이용약관</a></li>
+        <li><a href="../../about/#disclaimer">운영 원칙 및 면책</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="wrap channels-row">
+    <h2>공식 채널</h2>
+    <ul>
+      <li><a href="https://www.youtube.com/channel/UCO6UcIZk6bZjfWuXBB1r4xw" target="_blank" rel="noopener">유튜브</a></li>
+      <li><a href="https://www.instagram.com/sobine.family/" target="_blank" rel="noopener">인스타</a></li>
+      <li><a href="https://www.threads.com/@sobine.family" target="_blank" rel="noopener">스레드</a></li>
+      <li><a href="https://www.tiktok.com/@sobine.family" target="_blank" rel="noopener">틱톡</a></li>
+      <li><a href="https://www.facebook.com/profile.php?id=61595602174187" target="_blank" rel="noopener">페이스북</a></li>
+    </ul>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>© <span data-current-year>2026</span> SoBine Co. · 소B네 컴퍼니</p>
+    <p>이 사이트의 일부 콘텐츠에는 광고가 포함될 수 있습니다.</p>
+  </div>
+</footer>
+<script src="../../assets/site.js?v=20261219b" defer></script>
+</body>
+</html>

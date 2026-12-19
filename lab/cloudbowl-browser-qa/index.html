@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>구름어항 0.4.1 실사용 브라우저 검수기 — 새로고침 중복 보상·Fold 화면 검증 | 실험실 | 소B네 컴퍼니 · SoBine Co.</title>
+<meta name="description" content="구름어항 0.4.1 로컬 빌드(88,226바이트)를 Playwright Chromium 160 헤드리스에서 실제 조작으로 검수한 기록. 1번 목표 282점·2번 목표 만료 822점, 새로고침 후 localStorage 바이트 동일·중복 보상 0건, 373×830 접힘·717×830 펼침 화면 가로 넘침 0건과 개선점 2가지를 정리했습니다.">
+<link rel="canonical" href="https://sobine.co.kr/lab/cloudbowl-browser-qa/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111315" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="소B네 컴퍼니 · SoBine Co.">
+<meta property="og:title" content="구름어항 0.4.1 실사용 브라우저 검수기 — 새로고침 중복 보상·Fold 화면 검증">
+<meta property="og:description" content="구름어항 0.4.1 로컬 빌드를 Playwright Chromium 헤드리스에서 실제 조작으로 검수한 기록. 282점·822점 실측, 새로고침 후 localStorage 바이트 동일·중복 보상 0건, 접힘/펼침 화면 가로 넘침 0건과 개선점 2가지.">
+<meta property="og:url" content="https://sobine.co.kr/lab/cloudbowl-browser-qa/">
+<meta property="og:image" content="https://sobine.co.kr/assets/logo-sobi-3d.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://sobine.co.kr/assets/logo-sobi-3d.png">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" sizes="180x180">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="../../assets/style.css?v=20261220a">
+<script>(function(){try{var t=localStorage.getItem('sobineco-theme');if(!t)t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<!-- Google AdSense: 승인 후 이 위치에 AdSense 스크립트를 넣습니다. README.md의 '애드센스 연동' 참고 -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G6K3BQ46N5"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-G6K3BQ46N5');
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "구름어항 0.4.1 실사용 브라우저 검수기 — 새로고침 중복 보상·Fold 화면 검증",
+  "description": "구름어항 0.4.1 로컬 빌드(88,226바이트)를 Playwright Chromium 160 헤드리스에서 실제 조작으로 검수한 기록. 1번 목표 282점·2번 목표 만료 822점, 새로고침 후 localStorage 바이트 동일·중복 보상 0건, 373×830 접힘·717×830 펼침 화면 가로 넘침 0건과 개선점 2가지를 정리했습니다.",
+  "datePublished": "2026-12-20",
+  "dateModified": "2026-12-20",
+  "inLanguage": "ko",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://sobine.co.kr/lab/cloudbowl-browser-qa/"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "이준형",
+    "jobTitle": "소B네 컴퍼니 운영자",
+    "url": "https://sobine.co.kr/about/#author"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "소B네 컴퍼니",
+    "url": "https://sobine.co.kr/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://sobine.co.kr/assets/logo-sobi-3d.png",
+      "width": 512,
+      "height": 512
+    },
+    "sameAs": [
+      "https://www.youtube.com/channel/UCO6UcIZk6bZjfWuXBB1r4xw",
+      "https://www.instagram.com/sobine.family/",
+      "https://www.threads.com/@sobine.family",
+      "https://www.tiktok.com/@sobine.family",
+      "https://www.facebook.com/profile.php?id=61595602174187"
+    ]
+  }
+}
+</script>
+<noscript><style>.theme-toggle{display:none}</style></noscript>
+</head>
+<body class="article-page">
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../" aria-label="소B네 컴퍼니 홈">
+      <img class="brand-logo" src="../../assets/logo-sobi-3d.webp" alt="" width="44" height="44" decoding="async">
+      <span class="brand-text"><strong>소B네 컴퍼니</strong><small>SoBine Co.</small></span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="../../">홈</a>
+      <a href="../../guides/">가이드</a>
+      <a href="../../lab/" aria-current="page">실험실</a>
+      <a href="../../apps/">앱·도구</a>
+      <a href="../../about/">소개</a>
+      <a href="../../contact/">문의</a>
+    </nav>
+    <button class="theme-toggle" type="button" id="themeToggle" aria-label="다크 모드로 전환" aria-pressed="false">
+      <span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">다크</span>
+    </button>
+  </div>
+</header>
+<main id="main">
+<div class="wrap page">
+  <nav class="breadcrumb" aria-label="위치">
+    <ol>
+      <li><a href="../../">홈</a></li>
+      <li><a href="../">실험실</a></li>
+      <li aria-current="page">실험 #01 · 구름어항 검수</li>
+    </ol>
+  </nav>
+  <div class="article-layout">
+    <article>
+      <header class="article-header">
+        <span class="card-tag">실험 #01 · 1인 개발</span>
+        <h1 class="article-title">구름어항 0.4.1 실사용 브라우저 검수기 — 새로고침 중복 보상·Fold 화면 검증</h1>
+        <p class="article-lead">새 프로필의 빈 브라우저에서 구름어항 0.4.1 로컬 빌드를 열고, 실제 키보드 입력으로 원정을 깨고 먹이를 주고 새로고침을 반복했습니다. 확인하려던 것은 세 가지 — 보상이 두 번 들어가지 않는지, 저장이 그대로 남는지, 접힌 화면과 펼친 화면에서 화면이 넘치지 않는지였습니다. 결과는 모두 통과였고, 대신 다음 판에 고칠 점 두 가지를 찾았습니다.</p>
+        <div class="article-meta">
+          <span>발행 2026년 12월 20일</span><span class="dot">·</span>
+          <span>기준 2026년 12월 20일 03:03~03:05 KST</span><span class="dot">·</span>
+          <span>읽는 시간 약 7분</span>
+        </div>
+        <p class="article-byline">글: <a href="../../about/#author">이준형</a> · 소B네 컴퍼니 운영자 · <a href="../../editorial/">편집 원칙</a></p>
+      </header>
+      <div class="prose">
+<div class="summary-box">
+  <span class="summary-title">한 줄 요약</span>
+  <ul>
+    <li>0.4.1의 중복 보상 차단은 <strong>실제 새로고침에서도 통과</strong> — localStorage가 새로고침 전과 바이트 동일, 중복 보상 0건.</li>
+    <li>원정 1번 목표 <strong>282점</strong>, 2번 목표는 5/6에서 55초 만료돼 결과 화면 <strong>822점</strong>. 이어하기(2/3·3/3) 복원과 2번 목표 재완주(+1)까지 확인.</li>
+    <li>Playwright Chromium 헤드리스에서 373×830(접힘 가정)·717×830(펼침 가정) 모두 가로 넘침 0건, 콘솔 오류 0건.</li>
+    <li>예상과 달랐던 점: 결과 화면은 새로고침하면 홈으로 돌아갑니다(보상·체크포인트는 안전). 개선점 2가지를 기록했습니다.</li>
+  </ul>
+</div>
+<div class="cond-box">
+  <span class="cond-title">검수 조건</span>
+  <dl>
+    <dt>검수 시각</dt><dd>2026-12-20 03:03~03:05 KST (작업 전체 10분 47초)</dd>
+    <dt>대상 빌드</dt><dd>구름어항 0.4.1 로컬 HTML 1파일 — 88,226바이트, SHA-256 <code>8d683570…7687</code>. 받은 파일 그대로 열었고 코드·게임 상태는 읽기만 했습니다.</dd>
+    <dt>환경</dt><dd>Linux 컨테이너 · Playwright <strong>Chromium 160.0.8195.19</strong> 헤드리스 · 새 브라우저 컨텍스트(localStorage 0) · 로컬 HTTP(<code>127.0.0.1</code>)</dd>
+    <dt>화면 크기</dt><dd>373×830(접힘 가정) / 717×830(펼침 가정) 뷰포트 에뮬레이션 — <strong>Fold 실기기가 아닙니다</strong></dd>
+    <dt>조작</dt><dd>실제 DOM 클릭 + 실제 키보드 ←/→ 입력. 상태값은 읽기만 하고 수정하지 않았습니다.</dd>
+    <dt>비용</dt><dd>0원 — 이미 있는 로컬 브라우저와 무료 도구만 사용</dd>
+    <dt>오류</dt><dd>콘솔 오류 0건 · 페이지 오류 0건</dd>
+  </dl>
+</div>
+
+<h2 id="why">왜 이 검수를 했나 — 자동 테스트만으로는 새로고침을 증명하지 못한다</h2>
+<p>구름어항은 구름 위 어항을 무대로 한 한 손 퍼즐 게임입니다. 0.4.1에서는 “같은 보상이 두 번 들어가지 않는가”, “기존 저장이 깨지지 않는가”, “성장점과 장비가 겹쳐 상한을 넘지 않는가” 같은 안전장치를 손봤습니다. 코드 단위 테스트와 가짜 DOM 검수로도 많은 부분을 확인할 수 있지만, 실제 브라우저에서 <strong>새로고침(F5)·뒤로가기·화면 회전·접힘</strong>까지 겹치면 이야기가 달라집니다. 저장이 한 번이라도 먼저 기록되면 결과 화면을 다시 열 때 보상이 또 지급될 수 있고, 작은 화면에서는 버튼이 잘려 눌리지 않을 수도 있습니다.</p>
+<p>그래서 이번에는 “코드가 맞다”에서 멈추지 않고, 빈 프로필의 실제 브라우저에서 사람이 하는 순서 그대로 — 원정 시작 → 플레이 → 결과 → 먹이 주기 → 결과 복귀 → 새로고침 → 이어하기 — 를 반복해 보았습니다. 자동화 도구(Playwright)로 클릭과 키 입력을 보냈지만, 게임 상태를 조작하지 않고 <strong>사람이 누르는 그대로</strong> 진행한 점이 핵심입니다.</p>
+
+<h2 id="method">검수 항목과 방법 — 다섯 단계를 순서대로</h2>
+<ol class="steps">
+  <li><strong>새 프로필로 시작</strong> — 비어 있는 localStorage 컨텍스트에서 홈 화면, 기본 친구(<code>방울이 Lv.1</code>), 기본 보유 먹이 2개를 확인합니다.</li>
+  <li><strong>원정 시작 → 1번 목표 완주</strong> — <code>원정 시작</code> → <code>샘물(t0)</code> 선택 → 실제 ←/→ 키로 <code>물탱크 채우기</code> 3탱크를 채웁니다. 5번째 물방울의 탐색 보상과 목표 달성 보상이 각각 한 번씩 들어오는지 봅니다.</li>
+  <li><strong>결과 → 먹이 주기 → 결과 복귀</strong> — 2번 목표를 일부러 만료시켜 결과 화면을 띄운 뒤, 결과에서 어항으로 넘어가 먹이를 1회 주고 <code>←</code>로 돌아옵니다. 결과 본문이 그대로인지, 추가 보상이 없는지 확인합니다.</li>
+  <li><strong>새로고침과 이어하기</strong> — 결과 화면에서 새로고침한 뒤 localStorage를 새로고침 전과 바이트 단위로 비교합니다. 이어하기로 체크포인트가 같은지 보고, 2번 목표를 완주한 뒤 다시 새로고침해 같은지 반복합니다.</li>
+  <li><strong>접힘·펼침 화면 측정</strong> — 홈·원정 준비·원정·결과·어항·복원 화면을 373×830과 717×830에서 열어 가로 넘침, 버튼 잘림, 패널 크기와 세로 스크롤 필요량을 수치로 기록합니다.</li>
+</ol>
+
+<h2 id="results">실측 결과 — 중복 보상 0건, 저장 바이트 동일</h2>
+<p>아래 표는 실제 조작 중 읽은 값입니다. <code>food</code>는 보유 먹이, <code>xp</code>·<code>Lv.</code>는 친구 성장 상태, <code>score</code>는 원정 점수입니다.</p>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>단계</th><th>조작</th><th>실측값</th><th>판정</th></tr></thead>
+    <tbody>
+      <tr><td><strong>새 프로필 시작</strong></td><td>빈 localStorage로 열기</td><td><code>localStorage.length = 0</code> · 기본 친구 방울이 Lv.1 · 보유 먹이 2</td><td><span class="lab-verdict">정상</span></td></tr>
+      <tr><td><strong>1번 목표 완주</strong></td><td><code>원정 시작</code> → 샘물(t0) → ←/→로 3탱크 완성(약 10초)</td><td>5번째 물방울 탐색 보상 <code>food 2→3</code> → 목표 달성 <code>3→4</code> · <code>score 282</code> · 체크포인트 저장</td><td><span class="lab-verdict">통과</span></td></tr>
+      <tr><td><strong>2번 목표 만료</strong></td><td>하늘별 5/6에서 55초 만료</td><td>결과 화면 “구름이 걷혀 시간이 끝났어요 / 얕은 구름바다에서 정박 / <strong>822점</strong> / 1분 6초 · 먹이 +3개”</td><td><span class="lab-verdict">통과</span></td></tr>
+      <tr><td><strong>먹이 주기</strong></td><td>결과 → <code>내 물고기 먹이 주기 · 5개</code> → 어항에서 1회</td><td><code>food 5→4</code> · <code>meals 0→1</code> · <code>xp 0→1</code> · <code>Lv.1 1/2</code></td><td><span class="lab-verdict">통과</span></td></tr>
+      <tr><td><strong>결과 복귀</strong></td><td>어항에서 <code>←</code></td><td>822점·요약·버튼 4개 본문 그대로 보존, 버튼 라벨만 <code>5개→4개</code>로 갱신 · 추가 보상 없음</td><td><span class="lab-verdict">통과</span></td></tr>
+      <tr><td><strong>결과 화면 새로고침</strong></td><td>결과 화면에서 재로드</td><td>홈으로 복귀 · <code>cb.harbour3</code>·<code>cb.voyBest=822</code>·<code>cb.friend1(food=4,xp=1)</code> <strong>새로고침 전과 바이트 동일</strong></td><td><span class="lab-verdict">통과 · 중복 0건</span></td></tr>
+      <tr><td><strong>이어하기(2/3)</strong></td><td><code>원정 시작</code> → <code>얕은 구름바다 · 2/3 이어하기 · 282점</code></td><td><code>i=0, leg=1, score=282, rations=3, water=100, hp=4, count=0, left=55, foraged=true</code> 그대로 복원</td><td><span class="lab-verdict">통과</span></td></tr>
+      <tr><td><strong>2번 목표 완주</strong></td><td>하늘별 0→6</td><td><code>food 4→5</code> <strong>1회만(+1)</strong> · leg 2 체크포인트 <code>score 799, rations 4, left 54</code> 저장</td><td><span class="lab-verdict">통과</span></td></tr>
+      <tr><td><strong>두 번째 새로고침</strong></td><td>다시 재로드</td><td>저장 바이트 동일 · <code>food 5</code> 유지 · <code>3/3 이어하기 · 799점</code> 복원 · <code>lastDrop</code> 그대로</td><td><span class="lab-verdict">통과 · 중복 0건</span></td></tr>
+    </tbody>
+  </table>
+</div>
+<p>특히 보상이 겹치지 않은 이유는 <strong>받은 보상을 기록해 두는 구조</strong> 때문이었습니다. 목표별 지급 토큰(<code>trip-i-leg-kind</code>)을 <code>friend.lastDrop</code>에 남겨 같은 토큰의 재지급을 막고, 구간별 탐색 보상은 <code>foraged</code>로 한 번만 주도록 되어 있었습니다. 새로고침으로 화면이 다시 그려져도 이미 기록된 토큰은 다시 지급되지 않았습니다.</p>
+
+<h2 id="saves">저장 키 점검 — 새로고침 뒤에도 남아야 하는 것</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>localStorage 키</th><th>역할</th><th>0.4.1에서 확인된 것</th></tr></thead>
+    <tbody>
+      <tr><td><code>cb.harbour3</code></td><td>원정 체크포인트 JSON (leg·score·rations·water·hp·foraged·trip)</td><td>원정 시작 시 저장, 목표 달성·탐색 보상 시 갱신. 승리 또는 구조 없는 종료 시 <code>null</code></td></tr>
+      <tr><td><code>cb.voyBest</code></td><td>원정 최고 점수</td><td>이번 검수에서 <strong>822</strong></td></tr>
+      <tr><td><code>cb.friend1</code></td><td>친구 상태 <code>{sky, name, level, food, xp, stats, tint, meals, lastDrop}</code></td><td>먹이 주기·성장(<code>food 4, xp 1</code>)과 <code>lastDrop</code> 토큰이 그대로 유지</td></tr>
+      <tr><td><code>cb.book3</code>, <code>cb.wins</code></td><td>도감 비트마스크·구출 횟수</td><td>이번 검수 동선에서는 미저장(0)</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>저장 키를 직접 읽어 보니 “점수가 저장됐다”는 결과 표시만으로는 부족했습니다. 새로고침 전후 JSON 문자열을 바이트 단위로 비교했을 때 달라진 글자가 없어야 중복 보상이 없다고 말할 수 있었고, 실제로 두 번의 새로고침 모두 동일했습니다.</p>
+
+<h2 id="fold">Fold 접힘·펼침 화면 — 넘침 0건, 대신 18px 스크롤 하나</h2>
+<p>Galaxy Z Fold 같은 접이식 기기를 가정해 두 뷰포트를 에뮬레이션했습니다. 실기기가 아니라 Chromium의 뷰포트 크기만 바꾼 측정입니다.</p>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>화면</th><th>373×830 (접힘 가정)</th><th>717×830 (펼침 가정)</th></tr></thead>
+    <tbody>
+      <tr><td><strong>홈</strong></td><td>가로 넘침 0, 버튼 잘림 없음. 회전된 로고 블록 상자만 좌우 약 3px씩 프레임 밖(글자는 온전, 프레임 overflow로 잘림)</td><td>넘침 0</td></tr>
+      <tr><td><strong>원정 준비(특성 선택)</strong></td><td>패널 334×544, 뷰포트 안, 스크롤 없음</td><td>패널 460×750, 뷰포트 안, 스크롤 없음</td></tr>
+      <tr><td><strong>원정(sea)</strong></td><td>넘침 0</td><td>넘침 0</td></tr>
+      <tr><td><strong>결과(822점)</strong></td><td>패널 334×595, 스크롤 없음(632/632)</td><td>패널 460×797, <strong>세로 스크롤 18px 필요(632/614)</strong> — 버튼 4개 모두 보이고 기능 정상</td></tr>
+      <tr><td><strong>어항(먹이 전/후)</strong></td><td>넘침 0</td><td>넘침 0</td></tr>
+      <tr><td><strong>새로고침 후 홈·이어하기 준비·복원 원정</strong></td><td>넘침 0</td><td>(홈 동일)</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>가로 넘침은 모든 화면에서 0건이었습니다. 접힌 화면에서 로고 장식 상자가 좌우로 약 3px 삐져나오는 것은 글자가 잘리지 않고 프레임 안에서 잘려 보기에만 영향이 있어 사소한 항목으로 분류했습니다. 대신 펼친 화면의 결과 패널은 632px 콘텐츠가 614px 영역에 들어가 <strong>18px만큼 세로 스크롤</strong>이 필요했습니다. 버튼 4개가 모두 보이고 동작에는 문제가 없었지만, 고칠 수 있는 여지로 남겼습니다.</p>
+
+<h2 id="gaps">예상과 달랐던 점 — 결과 화면은 새로고침해도 돌아오지 않는다</h2>
+<p>가장 눈에 띈 것은 보상이 아니라 <strong>결과 화면의 복원</strong>이었습니다. 결과 화면에서 새로고침하면 앱은 홈으로 돌아갑니다. 보상과 체크포인트는 안전했지만, 방금 본 822점 요약을 다시 보려면 이어하기로 원정에 들어가야 했습니다. 사고는 없었으나 사용자 입장에서는 “결과가 사라진 것처럼” 보일 수 있는 지점입니다.</p>
+<div class="callout">
+  <strong class="callout-title">다음 판에 바꿀 것 2가지</strong>
+  <p>① 결과 요약을 저장해 새로고침 뒤에도 보여 주거나, 체크포인트가 있으면 홈에서 <code>이어하기</code>를 바로 노출하기. ② 펼침 화면 결과 패널의 여백·간격을 조금 줄여 18px 스크롤을 없애기.</p>
+</div>
+<p>이 두 가지는 실패가 아니라 “다음에 바꿀 것”입니다. 0.4.1의 핵심 목표였던 중복 보상 차단과 저장 보존은 실제 브라우저 새로고침에서 모두 통과했기 때문에, 이번 판은 이 두 개선점을 남기고 기록을 마쳤습니다.</p>
+
+<h2 id="limits">이 검수로 확인하지 못한 것</h2>
+<ul>
+  <li><strong>실기기 Fold가 아닙니다.</strong> 373×830·717×830은 Playwright Chromium의 뷰포트 에뮬레이션입니다. 실제 접힘 애니메이션·터치 입력·기기 키보드·세로 회전은 확인하지 않았습니다.</li>
+  <li><strong>브라우저 1종·빌드 1해시입니다.</strong> Chromium 160 헤드리스에서만 돌렸고, Safari·Firefox·iOS·Android WebView는 확인하지 않았습니다.</li>
+  <li><strong>localStorage 한계는 그대로입니다.</strong> 기록은 그 브라우저에만 저장되므로 기기나 브라우저를 바꾸면 이어지지 않습니다.</li>
+  <li><strong>밸런스·확률 검증이 아닙니다.</strong> 이 글은 동작·저장·화면 검수 기록이며, 점수 밸런스나 성장 속도의 적정성은 다루지 않았습니다.</li>
+</ul>
+
+<h2 id="next">다음에 바꿀 것과 다시 확인할 조건</h2>
+<ol>
+  <li>결과 요약 복원 또는 홈의 <code>이어하기</code> 바로 노출을 0.4.2 후보로 넘깁니다.</li>
+  <li>펼침 화면 결과 패널 여백을 줄이고 632/614를 뷰포트 안으로 맞춥니다.</li>
+  <li>새 빌드가 나오면 <strong>새 프로필</strong>에서 같은 동선(원정 → 결과 → 먹이 → 새로고침 → 이어하기)과 실기기 Fold 1회를 다시 확인합니다.</li>
+  <li>검수 요약과 단계별 상태 로그는 내부 기록으로 보관했고, 이 글에는 개인정보·계정·토큰을 적지 않았습니다.</li>
+</ol>
+<p>이 검수가 어떤 구조로 진행됐는지 더 알고 싶다면, <a href="../../guides/ai-context-design/">AI에게 제대로 질문해 시간을 아끼는 실전 구조</a>와 <a href="../../guides/one-person-webapp-launch/">1인 웹앱 기획에서 무료 배포까지 7단계</a>를 함께 보시면 좋습니다. 같은 동선의 프롬프트를 직접 만들려면 <a href="../../apps/ai-context-prompt-builder/">AI 작업 6칸 맥락 설계 &amp; 프롬프트 점검표</a>를 쓰면 됩니다.</p>
+<p><em>이 글은 2026년 12월 20일 기준으로 작성한 개인 검수 기록입니다. 수치는 같은 날 진행한 Playwright Chromium 160.0.8195.19 헤드리스 검수에서 실제로 읽은 값이며, 실기기·다른 브라우저에서는 다를 수 있습니다.</em></p>
+<p><em>초안 정리와 교정에 AI를 보조로 사용했고, 화면·숫자·사실은 직접 확인해 최종 작성했습니다. AI가 만든 이미지를 사실 증거로 쓰지 않았습니다.</em></p>
+      </div>
+      <footer class="article-footer">
+        <div class="author-box">
+          <span class="brand-mark" aria-hidden="true">소B</span>
+          <div>
+            <strong><a href="../../about/#author">이준형</a> · 소B네 컴퍼니 운영자</strong>
+            <p>경남 양산에서 1인 콘텐츠 사업과 웹앱을 운영합니다. 직접 써 보고 확인한 것만, 조건과 주의점까지 적습니다. <a href="../../editorial/">편집 원칙</a></p>
+          </div>
+        </div>
+        <section class="related" aria-label="함께 보면 좋은 글">
+          <h2>이어서 읽으면 좋은 글</h2>
+          <div class="related-grid">
+            <a class="related-card" href="../../guides/one-person-webapp-launch/">
+              <span>1인 개발</span>
+              <strong>1인 웹앱 기획에서 무료 배포까지 7단계</strong>
+            </a>
+            <a class="related-card" href="../../guides/ai-context-design/">
+              <span>AI 활용</span>
+              <strong>AI에게 제대로 질문해 시간을 아끼는 실전 구조</strong>
+            </a>
+            <a class="related-card" href="../../apps/ai-context-prompt-builder/">
+              <span>무료 도구 ②</span>
+              <strong>AI 작업 6칸 맥락 설계 &amp; 프롬프트 점검표</strong>
+            </a>
+            <a class="related-card" href="../tistory-daily-limit-automation/">
+              <span>실험 #02 · 블로그 운영</span>
+              <strong>티스토리 1일 15건 공개 한도 대응기 — 비공개 저장 후 자정 리셋 자동 공개 전환 실측</strong>
+            </a>
+          </div>
+        </section>
+        <div class="channels-row">
+          <h2>공식 채널</h2>
+          <ul>
+            <li><a href="https://www.youtube.com/channel/UCO6UcIZk6bZjfWuXBB1r4xw" target="_blank" rel="noopener">유튜브</a></li>
+            <li><a href="https://www.instagram.com/sobine.family/" target="_blank" rel="noopener">인스타</a></li>
+            <li><a href="https://www.threads.com/@sobine.family" target="_blank" rel="noopener">스레드</a></li>
+            <li><a href="https://www.tiktok.com/@sobine.family" target="_blank" rel="noopener">틱톡</a></li>
+            <li><a href="https://www.facebook.com/profile.php?id=61595602174187" target="_blank" rel="noopener">페이스북</a></li>
+          </ul>
+        </div>
+      </footer>
+    </article>
+    <aside>
+      <nav class="toc" aria-label="목차">
+        <h2>목차</h2>
+        <ol>
+          <li><a href="#why">왜 이 검수를 했나 — 자동 테스트만으로는 새로고침을 증명하지 못한다</a></li>
+          <li><a href="#method">검수 항목과 방법 — 다섯 단계를 순서대로</a></li>
+          <li><a href="#results">실측 결과 — 중복 보상 0건, 저장 바이트 동일</a></li>
+          <li><a href="#saves">저장 키 점검 — 새로고침 뒤에도 남아야 하는 것</a></li>
+          <li><a href="#fold">Fold 접힘·펼침 화면 — 넘침 0건, 대신 18px 스크롤 하나</a></li>
+          <li><a href="#gaps">예상과 달랐던 점 — 결과 화면은 새로고침해도 돌아오지 않는다</a></li>
+          <li><a href="#limits">이 검수로 확인하지 못한 것</a></li>
+          <li><a href="#next">다음에 바꿀 것과 다시 확인할 조건</a></li>
+        </ol>
+      </nav>
+    </aside>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="../../">
+        <span class="brand-mark" aria-hidden="true">소B</span>
+        <span class="brand-text"><strong>소B네 컴퍼니</strong><small>SoBine Co.</small></span>
+      </a>
+      <p>85년생 소띠 부부와 21년생 소띠 아들의 ‘소B네’에서 출발한 1인 생활·AI 실용 도구 스튜디오입니다.</p>
+    </div>
+    <nav aria-label="사이트 안내">
+      <h2>사이트</h2>
+      <ul>
+        <li><a href="../../">홈</a></li>
+        <li><a href="../../guides/">실용 가이드</a></li>
+        <li><a href="../../lab/">실험실</a></li>
+        <li><a href="../../apps/">앱·도구</a></li>
+        <li><a href="../../about/">소개</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="운영 안내">
+      <h2>운영 안내</h2>
+      <ul>
+        <li><a href="../../contact/">문의</a></li>
+        <li><a href="../../privacy/">개인정보처리방침</a></li>
+        <li><a href="../../editorial/">편집 원칙</a></li>
+        <li><a href="../../terms/">이용약관</a></li>
+        <li><a href="../../about/#disclaimer">운영 원칙 및 면책</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="wrap channels-row">
+    <h2>공식 채널</h2>
+    <ul>
+      <li><a href="https://www.youtube.com/channel/UCO6UcIZk6bZjfWuXBB1r4xw" target="_blank" rel="noopener">유튜브</a></li>
+      <li><a href="https://www.instagram.com/sobine.family/" target="_blank" rel="noopener">인스타</a></li>
+      <li><a href="https://www.threads.com/@sobine.family" target="_blank" rel="noopener">스레드</a></li>
+      <li><a href="https://www.tiktok.com/@sobine.family" target="_blank" rel="noopener">틱톡</a></li>
+      <li><a href="https://www.facebook.com/profile.php?id=61595602174187" target="_blank" rel="noopener">페이스북</a></li>
+    </ul>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>© <span data-current-year>2026</span> SoBine Co. · 소B네 컴퍼니</p>
+    <p>이 사이트의 일부 콘텐츠에는 광고가 포함될 수 있습니다.</p>
+  </div>
+</footer>
+<script src="../../assets/site.js?v=20261219b" defer></script>
+</body>
+</html>

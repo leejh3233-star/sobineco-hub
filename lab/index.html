@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>실험실 (Build Log) — 직접 만들고 검수한 기록 | 소B네 컴퍼니 · SoBine Co.</title>
+<meta name="description" content="소B네 컴퍼니가 직접 만들고 검수하며 겪은 실험 기록입니다. 구름어항 0.4.1 실사용 브라우저 검수, 티스토리 1일 15건 공개 한도 대응기처럼 조건·실측 수치·실패와 개선점을 그대로 남깁니다.">
+<link rel="canonical" href="https://sobine.co.kr/lab/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111315" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="소B네 컴퍼니 · SoBine Co.">
+<meta property="og:title" content="실험실 (Build Log) — 직접 만들고 검수한 기록">
+<meta property="og:description" content="소B네 컴퍼니가 직접 만들고 검수하며 겪은 실험 기록입니다. 조건·실측 수치·실패와 개선점을 그대로 남깁니다.">
+<meta property="og:url" content="https://sobine.co.kr/lab/">
+<meta property="og:image" content="https://sobine.co.kr/assets/logo-sobi-3d.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://sobine.co.kr/assets/logo-sobi-3d.png">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" sizes="180x180">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="../assets/style.css?v=20261220a">
+<script>(function(){try{var t=localStorage.getItem('sobineco-theme');if(!t)t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<!-- Google AdSense: 승인 후 이 위치에 AdSense 스크립트를 넣습니다. README.md의 '애드센스 연동' 참고 -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G6K3BQ46N5"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-G6K3BQ46N5');
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "실험실 (Build Log) | 소B네 컴퍼니",
+  "description": "소B네 컴퍼니가 직접 만들고 검수하며 겪은 실험 기록. 조건·실측 수치·실패와 개선점을 그대로 남깁니다.",
+  "url": "https://sobine.co.kr/lab/",
+  "inLanguage": "ko",
+  "isPartOf": { "@id": "https://sobine.co.kr/#website" },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://sobine.co.kr/#org",
+    "name": "소B네 컴퍼니",
+    "url": "https://sobine.co.kr/",
+    "logo": { "@type": "ImageObject", "url": "https://sobine.co.kr/assets/logo-sobi-3d.png", "width": 512, "height": 512 },
+    "sameAs": [
+      "https://www.youtube.com/channel/UCO6UcIZk6bZjfWuXBB1r4xw",
+      "https://www.instagram.com/sobine.family/",
+      "https://www.threads.com/@sobine.family",
+      "https://www.tiktok.com/@sobine.family",
+      "https://www.facebook.com/profile.php?id=61595602174187"
+    ]
+  }
+}
+</script>
+<noscript><style>.theme-toggle{display:none}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../" aria-label="소B네 컴퍼니 홈">
+      <img class="brand-logo" src="../assets/logo-sobi-3d.webp" alt="" width="44" height="44" decoding="async">
+      <span class="brand-text"><strong>소B네 컴퍼니</strong><small>SoBine Co.</small></span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="../">홈</a>
+      <a href="../guides/">가이드</a>
+      <a href="../lab/" aria-current="page">실험실</a>
+      <a href="../apps/">앱·도구</a>
+      <a href="../about/">소개</a>
+      <a href="../contact/">문의</a>
+    </nav>
+    <button class="theme-toggle" type="button" id="themeToggle" aria-label="다크 모드로 전환" aria-pressed="false">
+      <span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">다크</span>
+    </button>
+  </div>
+</header>
+<main id="main">
+<div class="wrap page">
+  <header class="page-header">
+    <p class="eyebrow">Lab · Build Log</p>
+    <h1 class="page-title">실험실</h1>
+    <p class="page-lead">가이드가 결론이라면, 실험실은 거기까지 오는 동안 부딪힌 것의 기록입니다. 직접 실행해 확인한 조건·실측 수치·실패와 다음에 바꿀 점을 그대로 남깁니다.</p>
+  </header>
+
+  <div class="prose" style="margin-bottom:32px">
+    <p>실험실에는 가이드 한 편으로 정리하기엔 짧지만, 다른 사람이 같은 길을 갈 때 꼭 필요한 기록을 남깁니다. 지금은 1인 웹앱을 실제 브라우저에서 검수한 기록(실험 #01)과, 블로그 공개 발행 한도에 막혔을 때 자정 리셋 뒤 자동으로 공개 전환한 기록(실험 #02)이 있습니다.</p>
+    <p>다루는 분야는 이 사이트의 기둥과 같습니다 — AI를 써서 일을 줄이는 방법, 1인 웹앱의 제작·검수·배포, 블로그와 콘텐츠 운영, 생활 자동화입니다. 반대로 뉴스를 요약·복사한 글, 검증하지 않은 수치, 베팅·도박 관련 내용, 남의 계정·개인정보를 다루는 기록은 올리지 않습니다.</p>
+  </div>
+
+  <div class="grid grid-2" style="margin-bottom:36px">
+    <a class="card card-link" href="cloudbowl-browser-qa/">
+      <span class="lab-badge">실험 #01 · 2026. 12. 20.</span>
+      <h2 class="card-title">구름어항 0.4.1 실사용 브라우저 검수기 — 새로고침 중복 보상·Fold 화면 검증</h2>
+      <p class="card-summary">빈 프로필의 Playwright Chromium 헤드리스에서 원정을 실제 조작으로 완주한 검수 기록. 1번 목표 282점·2번 목표 만료 822점, 새로고침 후 localStorage 바이트 동일·중복 보상 0건, 373×830 접힘·717×830 펼침 화면의 가로 넘침 0건과 개선점 2가지를 정리했습니다.</p>
+      <div class="card-foot"><span>실험 #01</span><span class="dot">·</span><span>약 7분</span><span class="card-more">읽기 →</span></div>
+    </a>
+    <a class="card card-link" href="tistory-daily-limit-automation/">
+      <span class="lab-badge">실험 #02 · 2026. 12. 20.</span>
+      <h2 class="card-title">티스토리 1일 15건 공개 한도 대응기 — 비공개 저장 후 자정 리셋 자동 공개 전환 실측</h2>
+      <p class="card-summary">공개 발행 한도 알림에 막힌 두 글을 비공개로 저장한 뒤, 00:05·00:08 예약으로 자정 리셋 직후 공개 전환한 기록. 00:11·00:13 전환 완료, 익명 요청 403 → HTTP 200 확인, 공식 FAQ에서 다시 확인한 한도 기준을 함께 정리했습니다.</p>
+      <div class="card-foot"><span>실험 #02</span><span class="dot">·</span><span>약 7분</span><span class="card-more">읽기 →</span></div>
+    </a>
+  </div>
+
+  <div class="panel">
+    <h2>실험실의 기록 원칙</h2>
+    <ul>
+      <li><strong>조건 상자를 먼저 씁니다.</strong> 날짜·기기·도구·버전·비용·소요 시간을 글 상단에 적습니다. 조건이 다르면 결과도 달라지기 때문입니다.</li>
+      <li><strong>실측 수치만 적고, 추정과 나눕니다.</strong> 확인한 숫자와 예상·추정을 구분하고, 잘 안 된 부분이나 남은 한계도 숨기지 않습니다.</li>
+      <li><strong>개인정보·토큰은 가립니다.</strong> 초대 키, 계정 정보, 내부 주소, 아이 얼굴은 어떤 스크린샷·본문에도 남기지 않습니다.</li>
+      <li><strong>다음에 바꿀 것까지 남깁니다.</strong> 한 번의 기록이 다음 판단에 쓰이도록 개선점과 재확인할 조건을 적습니다.</li>
+    </ul>
+    <p style="color:var(--muted);font-size:.92rem;margin-top:14px">실험실 글은 초안 정리와 교정에 AI를 보조로 사용했고, 화면·숫자·사실은 직접 실행해 확인한 것만 적습니다. AI가 만든 이미지를 사실 증거로 쓰지 않습니다. · 기준일 2026-12-20</p>
+  </div>
+
+  <div class="panel">
+    <h2>실험실과 함께 보면 좋은 곳</h2>
+    <ul>
+      <li><a href="../guides/">실용 가이드</a> — 실험에서 얻은 결론을 순서와 기준으로 정리한 글 7편</li>
+      <li><a href="../apps/adsense-checklist/">애드센스 승인 전 필수 점검 체크리스트</a> — 이 사이트를 만들며 실제로 확인한 항목 21개</li>
+      <li><a href="../apps/ai-context-prompt-builder/">AI 작업 6칸 맥락 설계 &amp; 프롬프트 점검표</a> — 작업을 맡기기 전에 채우는 복사용 프롬프트</li>
+    </ul>
+  </div>
+
+  <div class="cta-band">
+    <div>
+      <h2>실험 기록에서 틀린 곳을 찾으셨나요?</h2>
+      <p>수치·화면·설명이 실제와 다르다는 제보는 이메일로 받습니다. 확인 후 바로 정정하고, 정정 내용은 <a href="../editorial/" style="color:inherit;text-decoration:underline">편집 원칙</a>에 따라 남깁니다.</p>
+    </div>
+    <a class="btn btn-ghost" href="../contact/">문의하기 <span class="arrow" aria-hidden="true">→</span></a>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true">소B</span>
+        <span class="brand-text"><strong>소B네 컴퍼니</strong><small>SoBine Co.</small></span>
+      </a>
+      <p>85년생 소띠 부부와 21년생 소띠 아들의 ‘소B네’에서 출발한 1인 생활·AI 실용 도구 스튜디오입니다.</p>
+    </div>
+    <nav aria-label="사이트 안내">
+      <h2>사이트</h2>
+      <ul>
+        <li><a href="../">홈</a></li>
+        <li><a href="../guides/">실용 가이드</a></li>
+        <li><a href="../lab/">실험실</a></li>
+        <li><a href="../apps/">앱·도구</a></li>
+        <li><a href="../about/">소개</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="운영 안내">
+      <h2>운영 안내</h2>
+      <ul>
+        <li><a href="../contact/">문의</a></li>
+        <li><a href="../privacy/">개인정보처리방침</a></li>
+        <li><a href="../editorial/">편집 원칙</a></li>
+        <li><a href="../terms/">이용약관</a></li>
+        <li><a href="../about/#disclaimer">운영 원칙 및 면책</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="wrap channels-row">
+    <h2>공식 채널</h2>
+    <ul>
+      <li><a href="https://www.youtube.com/channel/UCO6UcIZk6bZjfWuXBB1r4xw" target="_blank" rel="noopener">유튜브</a></li>
+      <li><a href="https://www.instagram.com/sobine.family/" target="_blank" rel="noopener">인스타</a></li>
+      <li><a href="https://www.threads.com/@sobine.family" target="_blank" rel="noopener">스레드</a></li>
+      <li><a href="https://www.tiktok.com/@sobine.family" target="_blank" rel="noopener">틱톡</a></li>
+      <li><a href="https://www.facebook.com/profile.php?id=61595602174187" target="_blank" rel="noopener">페이스북</a></li>
+    </ul>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>© <span data-current-year>2026</span> SoBine Co. · 소B네 컴퍼니</p>
+    <p>이 사이트의 일부 콘텐츠에는 광고가 포함될 수 있습니다.</p>
+  </div>
+</footer>
+<script src="../assets/site.js?v=20261219b" defer></script>
+</body>
+</html>
