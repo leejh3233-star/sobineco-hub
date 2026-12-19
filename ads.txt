@@ -1,4 +1,1 @@
-# ads.txt — Google AdSense 승인 후 사용
-# 1) AdSense 콘솔 > 사이트 > ads.txt 에 표시되는 실제 게시자 ID(pub-0000000000000000)로 바꾸세요.
-# 2) 아래 주석 기호(#)를 지우고 저장하면 ads.txt 가 활성화됩니다.
-# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
+google.com, pub-4187676854216792, DIRECT, f08c47fec0942fa0

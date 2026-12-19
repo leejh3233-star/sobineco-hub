@@ -531,6 +531,13 @@ html[data-theme="dark"] .app-status.beta { color: #f0c17a; background: #33270f; 
   border-top: 1px solid var(--line);
 }
 .article-meta .dot { opacity: .5; }
+.article-byline {
+  margin: 10px 0 0;
+  font-size: .92rem;
+  color: var(--muted);
+}
+.article-byline a { color: var(--accent); font-weight: 600; text-decoration: none; }
+.article-byline a:hover { text-decoration: underline; }
 .article-lead {
   font-size: 1.12rem;
   line-height: 1.75;
@@ -799,6 +806,9 @@ html[data-theme="dark"] .steps > li::before { background: var(--accent); color: 
 .author-box .brand-mark { flex: 0 0 auto; }
 .author-box strong { display: block; font-family: var(--serif); font-size: 1.02rem; }
 .author-box p { margin: 4px 0 0; font-size: .9rem; color: var(--muted); line-height: 1.65; }
+.author-box strong a { color: inherit; text-decoration: none; }
+.author-box strong a:hover { color: var(--accent); }
+.author-box p a { font-weight: 600; }
 
 .related h2 { font-size: 1.25rem; margin-bottom: 16px; }
 .related-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }

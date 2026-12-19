@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://leejh3233-star.github.io/sobineco-hub/sitemap.xml
+Sitemap: https://sobine.co.kr/sitemap.xml

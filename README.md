@@ -1,56 +1,54 @@
 # sobineco-hub — 소B네 컴퍼니(SoBine Co.) 메인 허브
 
-개인 도메인 **sobineco.com** 에 연결할 정적 웹사이트입니다. GitHub Pages로 배포됩니다.
+개인 도메인 **sobine.co.kr** 에 연결된 정적 웹사이트입니다. GitHub Pages로 배포됩니다.
 
-- 현재 배포 주소: https://leejh3233-star.github.io/sobineco-hub/
-- 목표 도메인: https://sobineco.com/ (도메인 등록·DNS 연결 후 `tools/switch_domain.py` 실행)
+- 배포 주소: https://sobine.co.kr/
+- 저장소: https://github.com/leejh3233-star/sobineco-hub
+- 도메인 등록: 호스팅케이알(hosting.kr), 2026-12-19 ~ 2027-12-19 (네임서버 ns1~4.hosting.co.kr)
+- DNS: `A @` → GitHub Pages IP 4개, `CNAME www` → `leejh3233-star.github.io`
+- 저장소 루트 `CNAME` 파일: `sobine.co.kr`
 
 ## 구조
 
 ```
-index.html              홈
-about/index.html        소개
-apps/index.html         운영 앱·도구 쇼케이스
-guides/index.html       가이드 목록
-guides/<slug>/index.html  가이드 6편
-contact/index.html      문의
-privacy/index.html      개인정보처리방침 (AdSense·쿠키 안내 포함)
-404.html                없는 페이지 안내
-assets/                 style.css · site.js · favicon.svg
-ads.txt                 AdSense 게시자 ID 자리표시자(주석 상태)
-robots.txt              크롤링 허용 + sitemap 위치
-sitemap.xml             전체 페이지 목록
-tools/switch_domain.py  도메인 전환 시 주소 일괄 치환
-.nojekyll               Jekyll 처리 생략
+index.html                홈
+about/index.html          소개 (운영자 이준형 · #author)
+apps/index.html           운영 앱·도구 쇼케이스
+guides/index.html         가이드 목록
+guides/<slug>/index.html  가이드 6편 (실명 바이라인 · Person JSON-LD)
+contact/index.html        문의
+privacy/index.html        개인정보처리방침 (AdSense·쿠키 안내 포함)
+editorial/index.html      편집 원칙 (검증·AI 활용·정정·광고 원칙)
+terms/index.html          이용약관
+404.html                  없는 페이지 안내 (noindex)
+assets/                   style.css · site.js · favicon.svg
+ads.txt                   Google AdSense 게시자 ID (pub-4187676854216792)
+robots.txt                크롤링 허용 + sitemap 위치
+sitemap.xml               전체 페이지 목록
+tools/switch_domain.py    도메인 전환 시 주소 일괄 치환 (최초 1회 사용)
+.nojekyll                 Jekyll 처리 생략
 ```
 
-모든 내부 링크는 상대 경로입니다. GitHub Pages 하위 주소(`/sobineco-hub/`)에서도, 커스텀 도메인 루트에서도 그대로 동작합니다.
+모든 내부 링크는 상대 경로입니다(404.html은 루트 절대 경로).
 
-## 도메인 연결 절차 (sobineco.com)
+## 도메인 · HTTPS
 
-1. 도메인 등록 업체(또는 Cloudflare)에서 `sobineco.com` DNS 설정:
-   - `A` 레코드 `@` → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
-   - `CNAME` 레코드 `www` → `leejh3233-star.github.io`
-   - 서브도메인 `study` / `aquarium` / `tools` 는 각 앱의 배포처로 연결 (예: Vercel CNAME)
-2. 저장소 **Settings → Pages → Custom domain** 에 `sobineco.com` 입력 → 저장
-3. 저장소 루트에서 실행: `python3 tools/switch_domain.py https://sobineco.com`
-   (HTML·sitemap·robots 안의 github.io 주소를 sobineco.com 으로 바꾸고 `CNAME` 파일 생성)
-4. 변경분을 commit·push → Pages 빌드 완료 후 `https://sobineco.com/` 확인
-5. 같은 화면에서 **Enforce HTTPS** 체크
+- DNS 레코드와 GitHub Pages Custom domain(`sobine.co.kr`)이 연결되어 있습니다.
+- `CNAME` 파일을 지우거나 바꾸면 Pages 도메인이 함께 바뀌므로 주의합니다.
+- HTTPS 인증서는 GitHub Pages가 발급하며, DNS 전파 후 Enforce HTTPS를 켭니다.
 
-> `CNAME` 파일을 먼저 만들면 github.io 주소가 도메인으로 리다이렉트됩니다. DNS 준비가 끝난 뒤에 실행하세요.
+## 애드센스 연동
 
-## 애드센스 연동 (승인 후)
-
-1. AdSense 콘솔에서 사이트 `sobineco.com` 추가 → 소유권 확인용 스니펫을 받습니다.
-2. 모든 HTML의 `<head>` 안에 있는 `<!-- Google AdSense: 승인 후 이 위치에 ... -->` 주석 아래에 받은 스크립트를 붙여 넣습니다.
-   예: `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-0000000000000000" crossorigin="anonymous"></script>`
-3. `ads.txt` 의 주석을 풀고 `pub-0000000000000000` 을 실제 게시자 ID로 바꿉니다.
-4. 광고를 넣을 위치에는 AdSense에서 받은 광고 단위 코드를 본문 상단/하단 등에 붙입니다.
+- `ads.txt`: `google.com, pub-4187676854216792, DIRECT, f08c47fec0942fa0` 게시 중.
+- AdSense 사이트 추가 후, 모든 HTML의 `<head>` 안에 있는 `<!-- Google AdSense: 승인 후 이 위치에 ... -->` 주석 아래에 AdSense가 준 스크립트를 붙여 넣습니다.
+  예: `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4187676854216792" crossorigin="anonymous"></script>`
+- 광고 단위는 AdSense 승인 후 가이드 본문에만 배치합니다(홈·앱·문의·개인정보·편집 원칙·이용약관 페이지에는 광고 단위 없음).
 
 ## 콘텐츠 수정
 
-가이드 본문은 `guides/<slug>/index.html` 을 직접 고치면 됩니다. 새 글은 기존 글 폴더를 복사해 slug 폴더를 만들고, `guides/index.html`·`index.html`·`sitemap.xml` 에 링크를 추가하세요.
+가이드 본문은 `guides/<slug>/index.html` 을 직접 고치면 됩니다. 새 글은 기존 글 폴더를 복사해 slug 폴더를 만들고, `guides/index.html`·`index.html`·`sitemap.xml` 에 링크를 추가합니다. 글을 고치면 상단의 수정일과 JSON-LD `dateModified`, sitemap `lastmod` 를 함께 맞춥니다.
+
+작성자·검증·정정·광고 원칙은 `editorial/index.html`, 사이트 이용 조건은 `terms/index.html` 에 있습니다.
 
 ## 주의
 

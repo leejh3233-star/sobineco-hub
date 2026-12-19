@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """도메인 전환 도우미.
-사용법:  python3 tools/switch_domain.py https://sobineco.com
+사용법:  python3 tools/switch_domain.py https://sobine.co.kr
 GitHub Pages 기본 주소(https://leejh3233-star.github.io/sobineco-hub)를 새 도메인으로
 HTML·sitemap.xml·robots.txt·404.html 안에서 일괄 치환하고, CNAME 파일을 만듭니다.
 """
