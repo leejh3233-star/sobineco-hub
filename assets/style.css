@@ -1003,3 +1003,73 @@ html[data-theme="dark"] .cta-band .btn-primary { background: var(--accent); colo
 .guide-figure img { width: auto; max-width: 100%; height: auto; margin: 0 auto; border-radius: var(--radius-sm); border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow-sm); }
 .guide-figure figcaption { margin-top: .65rem; font-size: .84rem; line-height: 1.62; color: var(--muted); word-break: keep-all; text-align: left; }
 .guide-figure figcaption strong { color: var(--ink-soft); }
+
+/* --------------------------------------------------------------------------
+   Official channels (소개 페이지 카드 · 푸터 링크 줄)
+   -------------------------------------------------------------------------- */
+.channel-grid {
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+.channel-grid li { display: flex; margin: 0; }
+.channel-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  width: 100%;
+  padding: 16px 16px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.channel-card:hover { border-color: var(--accent); box-shadow: var(--shadow-sm); color: var(--ink); }
+.channel-platform { display: inline-flex; align-items: center; gap: 7px; font-size: .76rem; font-weight: 700; letter-spacing: 0.04em; color: var(--accent); margin-bottom: 4px; }
+.channel-badge {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-family: var(--mono);
+  font-size: .64rem;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.channel-card strong { font-family: var(--serif); font-size: .98rem; line-height: 1.45; padding-right: 18px; }
+.channel-handle { font-family: var(--mono); font-size: .74rem; color: var(--muted); }
+.channel-go { position: absolute; top: 14px; right: 14px; font-size: .95rem; color: var(--muted); }
+.channel-card:hover .channel-go { color: var(--accent); }
+@media (max-width: 920px) { .channel-grid { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); } }
+@media (max-width: 520px) { .channel-grid { grid-template-columns: 1fr; } }
+
+.channels-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 22px;
+  padding-top: 20px;
+}
+.channels-row h2 {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.channels-row ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 20px; }
+.channels-row li { margin: 0; }
+.channels-row a { color: var(--ink-soft); text-decoration: none; font-weight: 600; font-size: .9rem; }
+.channels-row a:hover { color: var(--accent); text-decoration: underline; }
+.article-footer .channels-row { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); }
