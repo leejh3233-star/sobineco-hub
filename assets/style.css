@@ -461,6 +461,36 @@ html[data-theme="dark"] .app-status.beta { color: #f0c17a; background: #33270f; 
 .app-card .card-title { font-size: 1.22rem; margin-bottom: 6px; }
 .app-url { font-family: var(--mono); font-size: .78rem; color: var(--muted); margin: 0 0 12px; }
 
+/* App showcase — auto-fitting grid; a single app uses the full-width featured card */
+.app-grid {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+}
+.app-card-featured {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: 16px 40px;
+}
+.app-card-featured .card-title { font-size: clamp(1.3rem, 2.2vw, 1.55rem); margin-bottom: 0; }
+.app-card-featured .app-featured-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding-left: 40px;
+  border-left: 1px dashed var(--line);
+}
+.app-card-featured .card-summary { margin-bottom: 14px; }
+.app-card-featured .card-foot { width: 100%; margin-top: 0; }
+@media (max-width: 680px) {
+  .app-card-featured { grid-template-columns: 1fr; gap: 0; }
+  .app-card-featured .card-title { font-size: 1.22rem; margin-bottom: 6px; }
+  .app-card-featured .app-featured-body { padding-left: 0; border-left: 0; }
+  .app-card-featured .card-summary { margin-bottom: 18px; }
+}
+
 /* --------------------------------------------------------------------------
    About strip (home)
    -------------------------------------------------------------------------- */
