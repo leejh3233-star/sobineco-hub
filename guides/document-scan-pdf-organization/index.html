@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&display=swap">
-<link rel="stylesheet" href="../../assets/style.css?v=20261219b">
+<link rel="stylesheet" href="../../assets/style.css?v=20261219c">
 <script>(function(){try{var t=localStorage.getItem('sobineco-theme');if(!t)t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <!-- Google AdSense: 승인 후 이 위치에 AdSense 스크립트를 넣습니다. README.md의 '애드센스 연동' 참고 -->
 
@@ -90,7 +90,7 @@
         <div class="article-meta">
           <span>발행 2026년 12월 19일</span><span class="dot">·</span>
           <span>수정 2026년 12월 19일</span><span class="dot">·</span>
-          <span>읽는 시간 약 9분</span>
+          <span>읽는 시간 약 10분</span>
         </div>
         <p class="article-byline">글: <a href="../../about/#author">이준형</a> · 소B네 컴퍼니 운영자 · <a href="../../editorial/">편집 원칙</a></p>
       </header>
@@ -151,6 +151,24 @@
 <p>예: <code>세금·연말정산/2026/20260115_연말정산_간소화자료_2025년.pdf</code></p>
 <p>폴더를 고민하는 시간이 파일 찾는 시간보다 길어지면 구조가 너무 복잡해진 것입니다. 대분류 여덟 개 안에서 못 찾겠으면 파일 이름에 키워드를 더 넣는 쪽이 빠릅니다.</p>
 
+<h2 id="evidence">실제 파일 점검에서 나온 문제 세 가지</h2>
+<p>2026년 12월 15일 Google Drive 전체 <strong>2,062개 파일(13.87GB)</strong>을 훑었고, 17일에는 스티커 파일 6세트를 내려받아 검수했습니다. 그 과정에서 이름과 권한에 관한 문제가 실제로 나왔습니다.</p>
+<ul>
+  <li><strong>공유 설정</strong> — 사업 자료 <strong>8건</strong>이 ‘링크 아는 사람 누구나 편집/보기’ 상태로 열려 있었습니다. 파일 이름과 내용이 아니라 <em>공유 권한</em>이 먼저 새고 있었습니다. 가족·사업 폴더는 공유 범위를 먼저 확인해야 합니다.</li>
+  <li><strong>같은 이름</strong> — 한 스티커 폴더에 <code>AI 이미지 1.jpg</code>라는 같은 이름의 파일이 <strong>4건</strong> 중복으로 들어 있었고, 다른 폴더는 빈 폴더였습니다. 이름이 겹치면 나중에 어느 것이 최신인지 구분할 수 없습니다.</li>
+  <li><strong>규격 미달과 누락</strong> — PNG 26장 중 2장이 512×512·584×450으로 규격과 달랐고, 26장 모두 DPI 미지정·필요한 하위 폴더(main/tab) 누락이었습니다. 원본 파일을 받아 검수하지 않으면 제출 직전에야 문제를 알게 됩니다.</li>
+</ul>
+<p>유치원에서 받은 가정통신문도 사진 파일로만 쌓여 이름이 <code>kidsnote-notice-74805915-plan.jpg</code>처럼 되어 있었습니다. 이 파일에 이 글의 규칙을 적용하면 <code>20261214_주간놀이계획안_유치원_만4세.pdf</code>처럼 바꿀 수 있습니다.</p>
+<figure class="guide-figure">
+  <img src="../../assets/guide/document-scan-pdf-organization/01.webp" alt="유치원에서 받은 주간 놀이 예상안 문서. 기간은 2026년 12월 14일부터 18일, 연령은 만 4세로 적힘" width="1000" height="1358" loading="lazy">
+  <figcaption>실제로 받은 유치원 주간 놀이 계획안(2026-12-14~18, 만 4세). 원본 파일 이름은 <code>kidsnote-notice-74805915-plan.jpg</code>였습니다. 아이 이름·반이 없는 문서라 그대로 썼고, 기관명·연락처가 있는 하단은 잘랐습니다.</figcaption>
+</figure>
+<figure class="guide-figure">
+  <img src="../../assets/guide/document-scan-pdf-organization/02.webp" alt="Google 드라이브 고객센터의 Android 문서 스캔 안내 페이지" width="1190" height="840" loading="lazy">
+  <figcaption>Google 드라이브 고객센터의 ‘Android에서 문서 스캔하기’ 안내(2026-12-19 캡처). 카메라로 찍어 자르기·필터·페이지 추가를 거쳐 PDF로 저장하는 순서가 나옵니다.</figcaption>
+</figure>
+<p>보관·흐름·폐기 기준과 기한 관리는 <a href="../life-admin-checklist/">일상 행정 체크리스트</a>, 집 안 기록을 오래 굴러가게 하는 루틴은 <a href="../family-routine-automation/">가계 루틴 5단계</a>에서 이어집니다.</p>
+
 <h2 id="step5">5단계: 저장은 두 곳에, 원본 종이는 ‘필요한 것만’</h2>
 <ul>
   <li><strong>이중 저장</strong> — 휴대폰 보관함과 클라우드(Google 드라이브, 네이버 MYBOX 등)에 함께 둡니다. 한 곳만 있으면 휴대폰을 잃었을 때 끝입니다. 분기에 한 번, 클라우드에서 원본이 열리는지 확인합니다.</li>
@@ -198,8 +216,18 @@
   <li>클라우드에 한 번 더 저장하고 열어 봤다</li>
   <li>클라우드 계정 2단계 인증을 확인했다</li>
   <li>원본을 남길 서류를 봉투 하나에 모았다</li>
+  <li>클라우드 공유 링크가 ‘링크 아는 사람 누구나’로 열려 있지 않은지 확인했다</li>
+  <li>같은 이름의 파일·빈 폴더·규격이 다른 파일이 없는지 확인했다</li>
 </ul>
-<p><em>이 글은 2026년 12월 기준으로 작성한 일반적인 문서 정리 방법입니다. 법정 보관 기간과 세금 서류의 보관 의무는 서류 종류와 시점에 따라 다르므로 국세청·관계 기관 안내를 확인하세요.</em></p>
+<h2 id="sources">공식 출처</h2>
+<ul>
+  <li><a href="https://support.google.com/drive/answer/3145835?hl=ko&amp;co=GENIE.Platform%3DAndroid" target="_blank" rel="noopener noreferrer">Google 드라이브 고객센터 — Google Drive로 문서 스캔하기 (Android)</a> (확인일 2026-12-19)</li>
+  <li><a href="https://www.pipc.go.kr/" target="_blank" rel="noopener noreferrer">개인정보보호위원회</a> (확인일 2026-12-19)</li>
+  <li><a href="https://www.hometax.go.kr/" target="_blank" rel="noopener noreferrer">국세청 홈택스</a> (확인일 2026-12-19)</li>
+</ul>
+<p>법정 보관 기간과 세금 서류의 보관 의무는 서류 종류와 시점에 따라 다르므로 국세청·관계 기관 안내를 확인하세요.</p>
+<p><em>이 글은 2026년 12월 기준으로 작성한 일반적인 문서 정리 방법입니다.</em></p>
+<p><em>초안 정리와 교정에 AI를 보조로 사용했고, 화면·숫자·사실은 직접 확인해 최종 작성했습니다. AI가 만든 이미지를 사실 증거로 쓰지 않았습니다.</em></p>
       </div>
       <footer class="article-footer">
         <div class="author-box">
@@ -212,13 +240,21 @@
         <section class="related" aria-label="함께 보면 좋은 글">
           <h2>이어서 읽으면 좋은 글</h2>
           <div class="related-grid">
-            <a class="related-card" href="../ai-context-design/">
-              <span>AI 활용</span>
-              <strong>AI에게 제대로 질문해 시간을 아끼는 실전 구조</strong>
+            <a class="related-card" href="../life-admin-checklist/">
+              <span>생활 행정</span>
+              <strong>무료 체험·공공 예약·환급금, 놓치지 않는 일상 행정 체크리스트</strong>
             </a>
             <a class="related-card" href="../family-routine-automation/">
               <span>생활 자동화</span>
               <strong>육아·가정 생활비·일정 자동화 루틴 5단계</strong>
+            </a>
+            <a class="related-card" href="../ai-context-design/">
+              <span>AI 활용</span>
+              <strong>AI에게 제대로 질문해 시간을 아끼는 실전 구조</strong>
+            </a>
+            <a class="related-card" href="../blog-content-quality-structure/">
+              <span>블로그 운영</span>
+              <strong>블로그 노출이 줄었을 때 콘텐츠 구조 점검 6원칙</strong>
             </a>
           </div>
         </section>
@@ -233,10 +269,12 @@
           <li><a href="#step2">2단계: 촬영·스캔 품질 기준</a></li>
           <li><a href="#step3">3단계: 파일 이름 규칙 — 날짜 + 종류 + 기관 + 핵심어</a></li>
           <li><a href="#step4">4단계: 폴더는 2단계까지만 — 대분류 + 연도</a></li>
+          <li><a href="#evidence">실제 파일 점검에서 나온 문제 세 가지</a></li>
           <li><a href="#step5">5단계: 저장은 두 곳에, 원본 종이는 ‘필요한 것만’</a></li>
           <li><a href="#tools">도구별 참고</a></li>
           <li><a href="#faq">자주 묻는 질문</a></li>
           <li><a href="#checklist">오늘 30분 시작하기 체크리스트</a></li>
+          <li><a href="#sources">공식 출처</a></li>
         </ol>
       </nav>
     </aside>

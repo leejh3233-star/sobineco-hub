@@ -22,6 +22,7 @@ editorial/index.html      편집 원칙 (검증·AI 활용·정정·광고 원�
 terms/index.html          이용약관
 404.html                  없는 페이지 안내 (noindex)
 assets/                   style.css · site.js · favicon.svg
+assets/guide/<slug>/      가이드별 실제 캡처 이미지(WebP, 01.webp…) — AI 생성 도해 금지
 ads.txt                   Google AdSense 게시자 ID (pub-4187676854216792)
 robots.txt                크롤링 허용 + sitemap 위치
 sitemap.xml               전체 페이지 목록

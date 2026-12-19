@@ -951,3 +951,11 @@ html[data-theme="dark"] .cta-band .btn-primary { background: var(--accent); colo
   .article-layout { display: block; }
   a { color: #000; text-decoration: none; }
 }
+
+/* --------------------------------------------------------------------------
+   Guide figures (실제 캡처·사진)
+   -------------------------------------------------------------------------- */
+.guide-figure { margin: 1.7em 0 1.9em; text-align: center; }
+.guide-figure img { width: auto; max-width: 100%; height: auto; margin: 0 auto; border-radius: var(--radius-sm); border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow-sm); }
+.guide-figure figcaption { margin-top: .65rem; font-size: .84rem; line-height: 1.62; color: var(--muted); word-break: keep-all; text-align: left; }
+.guide-figure figcaption strong { color: var(--ink-soft); }
