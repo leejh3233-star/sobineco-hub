@@ -1,4 +1,4 @@
-/* 소B네 컴퍼니 · SoBine Co. — 공통 동작 (테마 전환, 읽기 진행 표시) */
+/* 소B네 컴퍼니 · SoBine Co. — 공통 동작 (테마 전환, 읽기 진행 표시, 복사 버튼) */
 (function () {
   var root = document.documentElement;
   var btn = document.getElementById('themeToggle');
@@ -48,4 +48,78 @@
   for (var i = 0; i < yearEls.length; i++) {
     yearEls[i].textContent = String(new Date().getFullYear());
   }
+
+  // ---------- 공통: 클립보드 복사 (프롬프트 박스 · 이 페이지 링크) ----------
+  function copyToClipboard(text, onDone) {
+    var fallback = function () {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); onDone(); } catch (e) {}
+      document.body.removeChild(ta);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(onDone, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  function flashButton(button, copiedText, originalText) {
+    button.textContent = copiedText;
+    button.setAttribute('data-copied', 'true');
+    window.setTimeout(function () {
+      button.textContent = originalText;
+      button.removeAttribute('data-copied');
+    }, 1800);
+  }
+
+  // 프롬프트 박스: .prompt-copy[data-copy-target] 원클릭 복사
+  var promptButtons = document.querySelectorAll('.prompt-copy');
+  Array.prototype.forEach.call(promptButtons, function (pBtn) {
+    if (pBtn.getAttribute('data-copy-wired') === '1') return;
+    pBtn.setAttribute('data-copy-wired', '1');
+    var pLabel = pBtn.textContent;
+    pBtn.addEventListener('click', function () {
+      var target = document.getElementById(pBtn.getAttribute('data-copy-target'));
+      if (!target) return;
+      copyToClipboard(target.textContent, function () { flashButton(pBtn, '복사됨 ✓', pLabel); });
+    });
+  });
+
+  // 이 페이지 링크 복사: .link-copy 버튼이 없으면 글 머리(.article-header / .page-header)에 넣는다
+  function pageUrl() {
+    var link = document.querySelector('link[rel="canonical"]');
+    return (link && link.href) ? link.href : window.location.href;
+  }
+
+  var linkButtons = document.querySelectorAll('.link-copy');
+  if (!linkButtons.length) {
+    var host = document.querySelector('.article-header') || document.querySelector('.page-header');
+    if (host) {
+      var wrap = document.createElement('div');
+      wrap.className = 'share-actions';
+      var lBtn = document.createElement('button');
+      lBtn.type = 'button';
+      lBtn.className = 'link-copy';
+      lBtn.textContent = 'AI에게 넘길 링크 복사';
+      lBtn.setAttribute('aria-label', '지금 보고 있는 페이지 주소를 복사해 AI에게 넘길 수 있게 합니다');
+      var byline = host.querySelector('.article-byline');
+      if (byline && byline.parentNode === host) host.insertBefore(wrap, byline.nextSibling);
+      else host.appendChild(wrap);
+      wrap.appendChild(lBtn);
+    }
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.link-copy'), function (lBtn) {
+    if (lBtn.getAttribute('data-copy-wired') === '1') return;
+    lBtn.setAttribute('data-copy-wired', '1');
+    var lLabel = lBtn.getAttribute('data-label') || lBtn.textContent;
+    lBtn.addEventListener('click', function () {
+      copyToClipboard(pageUrl(), function () { flashButton(lBtn, '링크 복사됨 ✓', lLabel); });
+    });
+  });
 })();

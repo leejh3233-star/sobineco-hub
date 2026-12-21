@@ -582,6 +582,49 @@ html[data-theme="dark"] .app-status.beta { color: #f0c17a; background: #33270f; 
 }
 .article-byline a { color: var(--accent); font-weight: 600; text-decoration: none; }
 .article-byline a:hover { text-decoration: underline; }
+
+/* 페이지 링크 복사 버튼 (공통 — site.js가 넣거나 연결) */
+.share-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+.link-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink-soft);
+  font-family: var(--sans);
+  font-size: .82rem;
+  font-weight: 700;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+}
+.link-copy:hover { border-color: var(--green); color: var(--green); }
+.link-copy[data-copied="true"] { background: var(--green); border-color: var(--green); color: #fff; }
+html[data-theme="dark"] .link-copy[data-copied="true"] { color: #111315; }
+.link-copy:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.start-box .link-copy {
+  padding: 9px 18px;
+  border-color: var(--green);
+  background: var(--green);
+  color: #fff;
+  font-size: .92rem;
+}
+html[data-theme="dark"] .start-box .link-copy { color: #111315; }
+.start-box .link-copy:hover { filter: brightness(1.06); color: #fff; }
+html[data-theme="dark"] .start-box .link-copy:hover { color: #111315; }
+@media (max-width: 520px) {
+  .link-copy { font-size: .8rem; padding: 6px 12px; }
+  .start-box .link-copy { font-size: .88rem; padding: 9px 16px; }
+}
 .article-lead {
   font-size: 1.12rem;
   line-height: 1.75;
