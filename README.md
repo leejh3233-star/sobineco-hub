@@ -13,7 +13,12 @@
 ```
 index.html                홈
 about/index.html          소개 (운영자 이준형 · #author)
-apps/index.html           운영 앱·도구 쇼케이스
+apps/index.html           앱·도구 허브 (소B 게임즈 · 소B 스터디 · 무료 도구함)
+apps/cloudbowl/           구름어항 2.0.4 · 별고래의 노래 (소B 게임즈)
+apps/brickpop/            브릭팝 (소B 게임즈, 출시 준비 중)
+apps/dotori-tidy/         도토리 정리단 · 별기차 소풍 (소B 게임즈, 출시 준비 중)
+apps/sonsapass-2027/      손해사정사 2027 학습실 (소B 스터디)
+apps/study-note/          손해사정사 공부노트 2.7.0 (소B 스터디)
 guides/index.html         가이드 목록
 guides/<slug>/index.html  가이드 6편 (실명 바이라인 · Person JSON-LD)
 contact/index.html        문의

@@ -1438,6 +1438,118 @@ html[data-theme="dark"] .tool-btn[data-copied="true"] { color: #111315; }
 .tool-strip-item p { font-size: .9rem; line-height: 1.6; color: var(--muted); margin: 0; }
 .tool-strip-foot { margin: 16px 0 0; }
 
+/* --------------------------------------------------------------------------
+   Brand lineups (소B 게임즈 · 소B 스터디 · 무료 도구함)
+   -------------------------------------------------------------------------- */
+.lineup + .lineup { margin-top: 52px; }
+.lineup + .cta-band { margin-top: 52px; }
+.lineup .app-grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 680px) { .lineup .app-grid.cols-2 { grid-template-columns: 1fr; } }
+.lineup-head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 2px 14px;
+  padding-bottom: 14px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+.lineup-logo {
+  grid-row: 1 / span 3;
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  object-fit: contain;
+  box-shadow: 0 1px 2px rgba(28, 26, 23, .18);
+}
+html[data-theme="dark"] .lineup-logo { box-shadow: 0 0 0 1px rgba(255, 255, 255, .12); }
+.lineup-mark {
+  grid-row: 1 / span 3;
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: var(--green-soft);
+  border: 1px solid var(--line);
+  color: var(--green);
+  font-family: var(--serif);
+  font-weight: 800;
+  font-size: 1rem;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.lineup-mark.accent { background: var(--accent-soft); color: var(--accent-ink); }
+html[data-theme="dark"] .lineup-mark.accent { color: var(--accent); }
+.lineup-kicker {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.lineup-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(1.32rem, 2.4vw, 1.62rem);
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+.lineup-desc {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: .92rem;
+  line-height: 1.62;
+  max-width: 720px;
+}
+.lineup-desc strong { color: var(--ink-soft); }
+@media (max-width: 560px) {
+  .lineup-logo, .lineup-mark { width: 46px; height: 46px; border-radius: 12px; }
+  .lineup-desc { font-size: .88rem; }
+}
+
+/* 제작사·라인업 표기 (전용 페이지 상단) */
+.producer-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 16px 0 0;
+  padding: 6px 14px 6px 7px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: .85rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+.producer-line img { width: 30px; height: 30px; border-radius: 8px; object-fit: contain; flex: 0 0 auto; }
+.producer-line .producer-mark {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  background: var(--green-soft);
+  color: var(--green);
+  font-family: var(--serif);
+  font-weight: 800;
+  font-size: .72rem;
+  letter-spacing: -0.03em;
+  flex: 0 0 auto;
+}
+.producer-line strong { color: var(--ink); font-weight: 700; }
+
+/* 홈 — 앱 영역 안의 무료 도구함 블록 */
+.tool-strip h3.tool-strip-title {
+  font-family: var(--serif);
+  font-size: clamp(1.25rem, 2.2vw, 1.45rem);
+  margin: 0 0 .2em;
+  letter-spacing: -0.02em;
+}
+.tool-strip > p.tool-strip-desc { color: var(--ink-soft); max-width: 660px; margin: 0; font-size: .95rem; }
+
 @media print {
   .tool-panel { box-shadow: none; border: 0; padding: 0; }
   .tool-actions, .tool-bar .tool-actions { display: none !important; }
